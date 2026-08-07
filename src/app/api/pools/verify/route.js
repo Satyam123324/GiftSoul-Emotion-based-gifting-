@@ -41,12 +41,13 @@ export async function POST(request) {
 
     if (updateError) throw updateError
 
-    // If this contribution completes the pool, mark it funded.
+    // If this contribution completes the pool, mark it funded and turn it into
+    // a real order the creator can fulfil.
     let funded = false
     if (poolId) {
       const { data: pool } = await supabaseAdmin
         .from('gift_pools')
-        .select('target_amount, status')
+        .select('product_id, creator_id, organiser_name, organiser_email, recipient_name, message, target_amount, status')
         .eq('id', poolId)
         .single()
 
@@ -59,8 +60,37 @@ export async function POST(request) {
       const raised = (paidContribs || []).reduce((s, c) => s + c.amount, 0)
 
       if (pool && raised >= pool.target_amount && pool.status === 'open') {
-        await supabaseAdmin.from('gift_pools').update({ status: 'funded' }).eq('id', poolId)
-        funded = true
+        // Flip open -> funded conditionally, so if two payments land at once,
+        // only the one that actually wins the update creates the order.
+        const { data: flipped } = await supabaseAdmin
+          .from('gift_pools')
+          .update({ status: 'funded' })
+          .eq('id', poolId)
+          .eq('status', 'open')
+          .select('id')
+
+        if (flipped && flipped.length > 0) {
+          funded = true
+
+          const note = `Group gift${pool.recipient_name ? ` for ${pool.recipient_name}` : ''}` +
+            `${pool.message ? ` — ${pool.message}` : ''}`
+
+          // Record the collected pool as a paid order for the creator's dashboard.
+          await supabaseAdmin
+            .from('orders')
+            .insert([{
+              product_id: pool.product_id,
+              creator_id: pool.creator_id,
+              buyer_name: pool.organiser_name,
+              buyer_email: pool.organiser_email,
+              quantity: 1,
+              personalisation_note: note,
+              amount: pool.target_amount,
+              currency: 'INR',
+              status: 'paid',
+              paid_at: new Date().toISOString(),
+            }])
+        }
       }
     }
 

@@ -208,7 +208,7 @@ export default function PoolPage({ params }) {
           </div>
           <div style={{ fontSize: '.8rem', color: isFunded ? '#4A6B3C' : '#7C6B60' }}>
             {isFunded
-              ? '🎉 Fully funded! The organiser can place the order now.'
+              ? '🎉 Fully funded! The order has been placed — the creator will begin crafting it.'
               : `₹${rupees(remaining)} still needed · ${contributions.length} ${contributions.length === 1 ? 'person has' : 'people have'} chipped in`}
           </div>
 
