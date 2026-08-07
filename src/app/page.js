@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { CATEGORIES, RECIPIENTS } from './lib/constants'
 import { getRemindersSorted } from './lib/reminders'
 import AccountMenu from './components/AccountMenu'
+import GiftBox3D from './components/GiftBox3D'
 
 const EMOTIONS = [
   'love', 'grief', 'celebration', 'gratitude', 'nostalgia',
@@ -87,10 +88,14 @@ function HeroDecorativePanel() {
         }}>{w.word}</div>
       ))}
 
+      {/* 3D gift box centerpiece */}
+      <GiftBox3D />
+
       {/* Parallax gift cards */}
       {FLOATING_CARDS.map((c, i) => (
         <div key={c.name} style={{
           position: 'absolute',
+          zIndex: 2,
           background: 'white',
           border: '1px solid #E4D3BE',
           borderRadius: '14px',
