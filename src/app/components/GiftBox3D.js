@@ -103,7 +103,7 @@ export default function GiftBox3D() {
         const miniColors = [0xb5533c, 0x4a6b3c, 0x7fa8c9, 0xe8b04b, 0xc0603f, 0x9c6ab0, 0xd98a5b]
         const emitCenter = new THREE.Vector3(0, 0.4, 0)
         const minis = []
-        const N = 7
+        const N = 9
         for (let i = 0; i < N; i++) {
           const g = new THREE.Group()
           const m = new THREE.MeshStandardMaterial({ color: miniColors[i % miniColors.length], roughness: 0.45, metalness: 0.12 })
@@ -167,6 +167,10 @@ export default function GiftBox3D() {
               emitCenter.y + d.dir.y * d.dist * e,
               emitCenter.z + d.dir.z * d.dist * e
             )
+            // gentle hover once they're out
+            const drift = local * 0.14
+            g.position.x += Math.sin(t * 1.6 + d.phase * 12) * drift
+            g.position.y += Math.cos(t * 1.4 + d.phase * 12) * drift
             const s = clamp(local * 2.5, 0, 1) * d.baseScale
             g.scale.setScalar(s)
             g.rotation.x += d.spin

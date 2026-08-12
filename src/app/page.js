@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useState, useEffect, useRef } from 'react'
-import { CATEGORIES, RECIPIENTS } from './lib/constants'
+import { CATEGORIES, RECIPIENTS, categoryIcon, categoryLabel } from './lib/constants'
 import { getRemindersSorted } from './lib/reminders'
 import AccountMenu from './components/AccountMenu'
 import GiftBox3D from './components/GiftBox3D'
@@ -123,6 +123,51 @@ export default function Home() {
   const [showResult, setShowResult] = useState(false)
   const [upcomingReminder, setUpcomingReminder] = useState(null)
   const [moreMenuOpen, setMoreMenuOpen] = useState(false)
+  const [featured, setFeatured] = useState(FEATURED)
+  const [creators, setCreators] = useState(CREATORS)
+
+  // Show real products/creators from the database; fall back to the static
+  // samples above while the marketplace is still empty.
+  useEffect(() => {
+    const BG = ['#F3E8DC', '#EAF1F7', '#F9EAE6', '#EAF3E1', '#F7EAC8', '#EFE3F1']
+    const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
+
+    fetch('/api/products')
+      .then(r => r.json())
+      .then(d => {
+        const list = (d.products || []).slice(0, 6)
+        if (!list.length) return
+        setFeatured(list.map((p, i) => ({
+          id: p.id,
+          href: `/product/${p.id}`,
+          icon: categoryIcon(p.category),
+          bg: BG[i % BG.length],
+          emotion: (p.emotion_tags || []).slice(0, 2).map(cap).join(' · ') || categoryLabel(p.category),
+          name: p.name,
+          by: p.creators ? `${p.creators.shop_name || p.creators.name || 'GiftSoul'}${p.creators.city ? ' · ' + p.creators.city : ''}` : 'GiftSoul creator',
+          price: `₹${Number(p.base_price).toLocaleString('en-IN')}`,
+          lead: p.lead_time_days ? `${p.lead_time_days} days` : '',
+        })))
+      })
+      .catch(() => {})
+
+    fetch('/api/creators')
+      .then(r => r.json())
+      .then(d => {
+        const list = (d.creators || []).slice(0, 4)
+        if (!list.length) return
+        setCreators(list.map((c, i) => ({
+          id: c.id,
+          href: `/creator/${c.id}`,
+          init: ((c.name || c.shop_name || '?').trim()[0] || '?').toUpperCase(),
+          bg: BG[i % BG.length],
+          name: c.name || c.shop_name || 'A maker',
+          city: c.city || '',
+          craft: (c.craft_tags && c.craft_tags[0]) || c.shop_name || 'Handmade',
+        })))
+      })
+      .catch(() => {})
+  }, [])
 
   useEffect(() => {
     const sorted = getRemindersSorted()
@@ -476,8 +521,8 @@ export default function Home() {
           </Link>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
-          {FEATURED.map((g, i) => (
-            <Link key={g.name} href="/product" className="reveal"
+          {featured.map((g, i) => (
+            <Link key={g.id || g.name} href={g.href || '/product'} className="reveal"
               style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', overflow: 'hidden', textDecoration: 'none', display: 'block', transition: 'all .25s', transitionDelay: `${i * .1}s` }}
               onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(43,32,25,.1)' }}
               onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}>
@@ -502,8 +547,8 @@ export default function Home() {
           Gifts made by <em style={{ fontStyle: 'italic', color: '#C97B63' }}>real hands</em>,<br />in real homes across India
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
-          {CREATORS.map((c, i) => (
-            <Link key={c.name} href="/creator-profile" className="reveal"
+          {creators.map((c, i) => (
+            <Link key={c.id || c.name} href={c.href || '/creators'} className="reveal"
               style={{ background: 'rgba(255,255,255,.05)', border: '1px solid rgba(255,255,255,.1)', borderRadius: '20px', padding: '1.4rem', textDecoration: 'none', display: 'block', transition: 'all .22s', transitionDelay: `${i * .08}s` }}
               onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,.09)'; e.currentTarget.style.transform = 'translateY(-3px)' }}
               onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,.05)'; e.currentTarget.style.transform = 'translateY(0)' }}>
