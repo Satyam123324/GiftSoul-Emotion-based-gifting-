@@ -61,20 +61,22 @@ export default function Login() {
   useEffect(() => {
     let active = true
 
-    // Password-reset links land back here carrying a recovery token. Show the
+    // Password-reset links land back here carrying auth tokens. Show the
     // "set a new password" form instead of redirecting the user away.
-    const hash = typeof window !== 'undefined' ? window.location.hash : ''
-    const search = typeof window !== 'undefined' ? window.location.search : ''
-    const isRecovery = hash.includes('type=recovery') || search.includes('type=recovery')
+    const urlBits = typeof window !== 'undefined' ? window.location.hash + window.location.search : ''
+    const isRecovery = /type=recovery/.test(urlBits)
+    // Any auth callback (recovery token, PKCE ?code=, or an error) means we must
+    // NOT auto-forward — otherwise the redirect races ahead of the reset form.
+    const hasAuthParams = /access_token=|type=recovery|[?&]code=|error=|error_description=/.test(urlBits)
+
+    if (isRecovery) setRecoveryMode(true)
 
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') setRecoveryMode(true)
     })
 
-    if (isRecovery) {
-      setRecoveryMode(true)
-    } else {
-      // Already signed in? Skip the form and route onward.
+    if (!hasAuthParams) {
+      // Already signed in and this isn't an auth callback? Route onward.
       supabase.auth.getSession().then(async ({ data }) => {
         if (!active || !data.session) return
         try {
