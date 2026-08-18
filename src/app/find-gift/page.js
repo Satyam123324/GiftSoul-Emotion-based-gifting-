@@ -18,6 +18,8 @@ export default function FindGift() {
   const [error, setError] = useState('')
   const [boxOpen, setBoxOpen] = useState(false)
 
+  // Re-runs when the AI result arrives so the freshly-rendered result cards
+  // (also marked .reveal) get observed and fade in.
   useEffect(() => {
     const obs = new IntersectionObserver(
       entries => entries.forEach(e => {
@@ -27,9 +29,9 @@ export default function FindGift() {
         }
       }), { threshold: 0.1 }
     )
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el))
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el))
     return () => obs.disconnect()
-  }, [])
+  }, [result])
 
   async function findGifts() {
     if (story.trim().length < 20) {

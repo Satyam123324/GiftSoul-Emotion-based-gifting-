@@ -178,16 +178,17 @@ export default function Home() {
   const [activeEmotion, setActiveEmotion] = useState('love')
   const heroRef = useRef(null)
 
-  // Scroll reveal
+  // Scroll reveal. Re-runs when featured/creators load so the freshly-rendered
+  // real-data cards get observed too (otherwise they'd stay invisible).
   useEffect(() => {
     const obs = new IntersectionObserver(
       entries => entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) }
       }), { threshold: 0.12 }
     )
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el))
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el))
     return () => obs.disconnect()
-  }, [])
+  }, [featured, creators])
 
   return (
     <div style={{ minHeight: '100vh', background: '#FBF7F2', overflowX: 'hidden' }}>
