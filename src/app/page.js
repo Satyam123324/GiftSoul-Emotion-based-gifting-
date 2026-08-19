@@ -123,6 +123,7 @@ export default function Home() {
   const [showResult, setShowResult] = useState(false)
   const [upcomingReminder, setUpcomingReminder] = useState(null)
   const [moreMenuOpen, setMoreMenuOpen] = useState(false)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [featured, setFeatured] = useState(FEATURED)
   const [creators, setCreators] = useState(CREATORS)
 
@@ -212,7 +213,7 @@ export default function Home() {
           <Link href="/" style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.65rem', fontWeight: 400, color: '#2B2019', textDecoration: 'none' }}>
             Gift<em style={{ fontStyle: 'italic', color: '#B5533C' }}>Soul</em>
           </Link>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '2.2rem' }}>
+          <div className="gs-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: '2.2rem' }}>
             {[['Browse gifts', '/marketplace'], ['Find a gift (AI)', '/find-gift'], ['Creators', '/creators']].map(([label, href]) => (
               <Link key={label} href={href} style={{ fontSize: '.78rem', letterSpacing: '.12em', textTransform: 'uppercase', color: '#7C6B60', textDecoration: 'none', transition: 'color .2s' }}
                 onMouseEnter={e => e.currentTarget.style.color = '#B5533C'}
@@ -266,7 +267,52 @@ export default function Home() {
               Join as creator
           </Link>
         </div>
+
+        {/* Mobile hamburger (shown ≤768px via CSS) */}
+        <button
+          className="gs-nav-toggle"
+          onClick={() => setMobileNavOpen(o => !o)}
+          aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
+          style={{ background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '1.6rem', lineHeight: 1, color: '#2B2019', padding: '.2rem .1rem' }}
+        >
+          {mobileNavOpen ? '✕' : '☰'}
+        </button>
       </nav>
+
+      {/* Mobile nav drawer */}
+      {mobileNavOpen && (
+        <div className="gs-mobile-drawer" style={{ background: '#FBF7F2', borderTop: '1px solid #E4D3BE', boxShadow: '0 14px 26px rgba(43,32,25,.14)', padding: '.4rem 1rem 1.2rem', maxHeight: 'calc(100vh - 116px)', overflowY: 'auto' }}>
+          {[
+            ['Browse gifts', '/marketplace'],
+            ['Find a gift (AI)', '/find-gift'],
+            ['Creators', '/creators'],
+            ['♡ Saved', '/wishlist'],
+            ['Split a gift', '/group-gift'],
+            ['Wall of moments', '/stories'],
+            ['Gift DNA', '/gift-dna'],
+            ['Following', '/following'],
+            ['Reminders', '/reminders'],
+            ['Gift timeline', '/timeline'],
+            ['Corporate gifting', '/corporate'],
+            ['Help / FAQ', '/faq'],
+          ].map(([label, href]) => (
+            <Link key={href} href={href} onClick={() => setMobileNavOpen(false)}
+              style={{ display: 'block', padding: '.85rem .3rem', fontSize: '.92rem', color: '#2B2019', textDecoration: 'none', borderBottom: '1px solid #EFE4D6' }}>
+              {label}
+            </Link>
+          ))}
+          <div style={{ display: 'flex', gap: '.7rem', marginTop: '1.1rem' }}>
+            <Link href="/login" onClick={() => setMobileNavOpen(false)}
+              style={{ flex: 1, textAlign: 'center', padding: '.75rem', border: '1px solid #B5533C', borderRadius: '2rem', color: '#B5533C', textDecoration: 'none', fontSize: '.85rem', fontWeight: 500 }}>
+              Log in
+            </Link>
+            <Link href="/creator-register" onClick={() => setMobileNavOpen(false)}
+              style={{ flex: 1, textAlign: 'center', padding: '.75rem', background: '#2B2019', color: '#FBF7F2', borderRadius: '2rem', textDecoration: 'none', fontSize: '.85rem', fontWeight: 500 }}>
+              Join as creator
+            </Link>
+          </div>
+        </div>
+      )}
       </div>
 
       {/* ── HERO ────────────────────────────────────────── */}
