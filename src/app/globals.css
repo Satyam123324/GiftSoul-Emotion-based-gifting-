@@ -462,6 +462,18 @@ html, body { max-width: 100vw; overflow-x: hidden; }
   .gs-mobile-drawer { display: block !important; }
 }
 
+/* Built-in hamburger menus on marketplace / creators / product pages —
+   the markup already exists on those pages; this activates it on phones. */
+@media (max-width: 768px) {
+  .gs-nav-links  { display: none !important; }
+  .gs-nav-burger { display: flex !important; }
+  .gs-nav { padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+  .gs-hero-section, .gs-filter-bar, .gs-filter-bar-2, .gs-stats,
+  .gs-cta-section, .gs-grid-section, .gs-breadcrumb, .gs-product-layout {
+    padding-left: 1.1rem !important; padding-right: 1.1rem !important;
+  }
+}
+
 /* Tablets and below — trim the big desktop side paddings */
 @media (max-width: 1024px) {
   nav     { padding-left: 1.75rem !important; padding-right: 1.75rem !important; }
