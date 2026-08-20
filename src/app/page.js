@@ -50,7 +50,7 @@ function HeroDecorativePanel({ cards = [] }) {
 
       {/* Floating word backdrop */}
       {[
-        { word: 'love', size: '5.5rem', top: '8%', left: '8%', delay: '0s' },
+        { word: 'hope', size: '5.5rem', top: '8%', left: '8%', delay: '0s' },
         { word: 'joy', size: '3rem', top: '40%', right: '8%', delay: '.4s' },
         { word: 'grief', size: '4rem', bottom: '20%', left: '6%', delay: '.8s' },
         { word: 'care', size: '2.5rem', top: '24%', right: '22%', delay: '.2s' },
@@ -389,7 +389,7 @@ export default function Home() {
             />
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid #E4D3BE', flexWrap: 'wrap', gap: '.8rem' }}>
               <div style={{ display: 'flex', gap: '.5rem', flexWrap: 'wrap' }}>
-                {['celebration', 'gratitude', 'love', 'comfort'].map(tag => (
+                {['celebration', 'nostalgia', 'love', 'comfort'].map(tag => (
                   <span key={tag}
                     onClick={e => { const el = e.target; el.dataset.active = el.dataset.active === '1' ? '' : '1'; el.style.background = el.dataset.active === '1' ? '#B5533C' : 'transparent'; el.style.color = el.dataset.active === '1' ? 'white' : '#7C6B60'; el.style.borderColor = el.dataset.active === '1' ? '#B5533C' : '#E4D3BE' }}
                     style={{ padding: '.3rem .9rem', borderRadius: '2rem', fontSize: '.72rem', border: '1px solid #E4D3BE', color: '#7C6B60', cursor: 'pointer', transition: 'all .18s', userSelect: 'none' }}>
