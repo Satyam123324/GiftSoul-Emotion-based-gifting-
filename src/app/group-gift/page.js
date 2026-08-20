@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { useAuth } from '../lib/useAuth'
+import { giftImageFor } from '../lib/giftImages'
 
 function GroupGiftInner() {
   const searchParams = useSearchParams()
@@ -118,7 +119,7 @@ function GroupGiftInner() {
                       {p.images?.[0] ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={p.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      ) : '🎁'}
+                      ) : (<img src={giftImageFor()} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
                     </div>
                     <div>
                       <div style={{ fontSize: '.85rem', color: '#2B2019' }}>{p.name}</div>
@@ -134,7 +135,7 @@ function GroupGiftInner() {
                 {selected.images?.[0] ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={selected.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                ) : '🎁'}
+                ) : (<img src={giftImageFor()} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: '.9rem', color: '#2B2019' }}>{selected.name}</div>

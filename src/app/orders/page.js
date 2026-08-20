@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { useAuth } from '../lib/useAuth'
+import { giftImageForCategory } from '../lib/giftImages'
 
 const STATUS_LABEL = { paid: 'Paid', created: 'Pending', failed: 'Failed' }
 
@@ -77,7 +78,7 @@ export default function Orders() {
                 {o.products?.images?.[0] ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={o.products.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                ) : '🎁'}
+                ) : (<img src={giftImageForCategory(o.products?.category)} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: '.92rem', color: '#2B2019', fontWeight: 500 }}>{o.products?.name || 'Gift'}</div>

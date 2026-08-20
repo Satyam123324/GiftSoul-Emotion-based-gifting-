@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useState, useEffect, use } from 'react'
 import { useAuth } from '../../lib/useAuth'
 import { isFollowing, toggleFollow, getFollowerCount } from '../../lib/follows'
-import { giftImageFor } from '../../lib/giftImages'
+import { giftImageForCategory } from '../../lib/giftImages'
 
 export default function CreatorProfile({ params }) {
   const { id } = use(params)
@@ -147,7 +147,7 @@ export default function CreatorProfile({ params }) {
                     {p.images?.[0] ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={p.images[0]} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    ) : (<img src={giftImageFor(p.id || p.name)} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
+                    ) : (<img src={giftImageForCategory(p.category)} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
                   </div>
                   <div style={{ padding: '.9rem 1rem' }}>
                     <div style={{ fontSize: '.88rem', color: '#2B2019' }}>{p.name}</div>

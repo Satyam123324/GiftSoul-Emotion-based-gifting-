@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { getGiftLogByPerson, deleteGiftLogEntry } from '../lib/giftLog'
+import { giftImageFor } from '../lib/giftImages'
 
 export default function Timeline() {
   const [people, setPeople] = useState([])
@@ -91,7 +92,7 @@ export default function Timeline() {
                         {entry.productImage ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={entry.productImage} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        ) : '🎁'}
+                        ) : (<img src={giftImageFor()} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
                       </div>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: '.75rem', color: '#7C6B60', marginBottom: '.2rem' }}>

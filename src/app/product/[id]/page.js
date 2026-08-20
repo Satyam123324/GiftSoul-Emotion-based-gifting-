@@ -5,7 +5,7 @@ import { useState, useEffect, use } from 'react'
 import { isWishlisted, toggleWishlist, isWishlistedDB, toggleWishlistDB, addRecentlyViewed } from '../../lib/wishlist'
 import { addGiftLogEntry } from '../../lib/giftLog'
 import { useAuth } from '../../lib/useAuth'
-import { giftImageFor } from '../../lib/giftImages'
+import { giftImageForCategory } from '../../lib/giftImages'
 
 export default function ProductDetail({ params }) {
   const { id } = use(params)
@@ -375,7 +375,7 @@ export default function ProductDetail({ params }) {
                 {product.images?.[0] ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={product.images[0]} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                ) : (<img src={giftImageFor(product.id || product.name)} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
+                ) : (<img src={giftImageForCategory(product.category)} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
               </div>
             </div>
 

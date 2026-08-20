@@ -5,6 +5,7 @@ import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { decodeSurprise } from '../../lib/surprise'
 import Sparkles from '../../components/Sparkles'
+import { giftImageFor } from '../../lib/giftImages'
 
 function timeLeft(target) {
   const diff = target - Date.now()
@@ -107,7 +108,7 @@ function SurpriseInner() {
               {surprise.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={surprise.image} alt={surprise.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              ) : '🎁'}
+              ) : (<img src={giftImageFor()} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
             </div>
             <p style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.25rem', color: '#2B2019', marginBottom: '.3rem' }}>{surprise.name}</p>
             <p style={{ fontSize: '1rem', color: '#B5533C', marginBottom: '1.2rem' }}>₹{surprise.price}</p>

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { useAuth } from '../lib/useAuth'
 import { getFollowedCreatorIds } from '../lib/follows'
+import { giftImageForCategory } from '../lib/giftImages'
 
 export default function Following() {
   const { user, loading: authLoading } = useAuth()
@@ -105,7 +106,7 @@ export default function Following() {
                     {p.images?.[0] ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={p.images[0]} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    ) : '🎁'}
+                    ) : (<img src={giftImageForCategory(p.category)} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
                   </div>
                   <div style={{ padding: '.9rem 1rem' }}>
                     <div style={{ fontSize: '.85rem', color: '#2B2019' }}>{p.name}</div>
