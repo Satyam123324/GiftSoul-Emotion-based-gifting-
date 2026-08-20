@@ -315,7 +315,7 @@ export default function ProductDetail({ params }) {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4rem', zIndex: 600,
         background: 'rgba(251,247,242,.95)', backdropFilter: 'blur(16px)', boxShadow: '0 1px 0 #F3E8DC'
       }}>
-        <Link href="/" style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.65rem', fontWeight: 400, color: '#2B2019', textDecoration: 'none' }}>
+        <Link href="/" style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.65rem', fontWeight: 400, color: '#2B2019', textDecoration: 'none' }}>
           Gift<em style={{ fontStyle: 'italic', color: '#B5533C' }}>Soul</em>
         </Link>
         <div className="gs-nav-links" style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
@@ -333,7 +333,7 @@ export default function ProductDetail({ params }) {
       <div onClick={() => setMenuOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(43,32,25,.45)', zIndex: 700, opacity: menuOpen ? 1 : 0, pointerEvents: menuOpen ? 'auto' : 'none', transition: 'opacity .3s ease' }} />
       <div style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: '78%', maxWidth: '340px', background: '#FBF7F2', zIndex: 800, padding: '1.5rem', transform: menuOpen ? 'translateX(0)' : 'translateX(100%)', transition: 'transform .35s cubic-bezier(.32,.72,0,1)', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2rem' }}>
-          <span style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.4rem', color: '#2B2019' }}>Gift<em style={{ fontStyle: 'italic', color: '#B5533C' }}>Soul</em></span>
+          <span style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.4rem', color: '#2B2019' }}>Gift<em style={{ fontStyle: 'italic', color: '#B5533C' }}>Soul</em></span>
           <button onClick={() => setMenuOpen(false)} style={{ width: '36px', height: '36px', borderRadius: '50%', border: '1px solid #E4D3BE', background: 'white', cursor: 'pointer' }}>✕</button>
         </div>
         {[['Browse gifts', '/marketplace'], ['Creators', '/creators']].map(([label, href]) => (
@@ -386,7 +386,7 @@ export default function ProductDetail({ params }) {
                 ))}
               </div>
 
-              <h1 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: 'clamp(1.7rem,3vw,2.6rem)', fontWeight: 400, lineHeight: 1.15, color: '#2B2019', marginBottom: '.6rem' }}>
+              <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 'clamp(1.7rem,3vw,2.6rem)', fontWeight: 400, lineHeight: 1.15, color: '#2B2019', marginBottom: '.6rem' }}>
                 {product.name}
               </h1>
 
@@ -557,11 +557,11 @@ export default function ProductDetail({ params }) {
 
               {product.creators && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.2rem', border: '1px solid #E4D3BE', borderRadius: '20px', background: 'white', marginBottom: '1.5rem' }}>
-                  <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: '#F3E8DC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.3rem', color: '#2B2019', flexShrink: 0 }}>
+                  <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: '#F3E8DC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cormorant Garamond, serif', fontSize: '1.3rem', color: '#2B2019', flexShrink: 0 }}>
                     {(product.creators.name || '?')[0].toUpperCase()}
                   </div>
                   <div>
-                    <div style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.1rem', color: '#2B2019' }}>{product.creators.name || product.creators.shop_name}</div>
+                    <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.1rem', color: '#2B2019' }}>{product.creators.name || product.creators.shop_name}</div>
                     <div style={{ fontSize: '.72rem', color: '#7C6B60' }}>{product.creators.city}</div>
                   </div>
                 </div>
@@ -681,7 +681,7 @@ export default function ProductDetail({ params }) {
 
       <footer style={{ background: '#2B2019', padding: '4rem 4rem 2rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem' }}>
-          <div style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '2rem', fontWeight: 400, color: '#FBF7F2' }}>Gift<em style={{ fontStyle: 'italic', color: '#C99A54' }}>Soul</em></div>
+          <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2rem', fontWeight: 400, color: '#FBF7F2' }}>Gift<em style={{ fontStyle: 'italic', color: '#C99A54' }}>Soul</em></div>
           <div style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap' }}>
             {[['Home', '/'], ['Marketplace', '/marketplace'], ['Creators', '/creators']].map(([label, href]) => (
               <Link key={label} href={href} style={{ fontSize: '.85rem', color: 'rgba(251,247,242,.45)', textDecoration: 'none' }}>{label}</Link>

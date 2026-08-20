@@ -101,7 +101,7 @@ function MarketplaceInner() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4rem', zIndex: 600,
         background: 'rgba(251,247,242,.95)', backdropFilter: 'blur(16px)', boxShadow: '0 1px 0 #F3E8DC'
       }}>
-        <Link href="/" style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.65rem', fontWeight: 400, color: '#2B2019', textDecoration: 'none' }}>
+        <Link href="/" style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.65rem', fontWeight: 400, color: '#2B2019', textDecoration: 'none' }}>
           Gift<em style={{ fontStyle: 'italic', color: '#B5533C' }}>Soul</em>
         </Link>
         <div className="gs-nav-links" style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
@@ -125,7 +125,7 @@ function MarketplaceInner() {
       <div onClick={() => setMenuOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(43,32,25,.45)', zIndex: 700, opacity: menuOpen ? 1 : 0, pointerEvents: menuOpen ? 'auto' : 'none', transition: 'opacity .3s ease' }} />
       <div style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: '78%', maxWidth: '340px', background: '#FBF7F2', zIndex: 800, padding: '1.5rem', transform: menuOpen ? 'translateX(0)' : 'translateX(100%)', transition: 'transform .35s cubic-bezier(.32,.72,0,1)', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2rem' }}>
-          <span style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.4rem', color: '#2B2019' }}>Gift<em style={{ fontStyle: 'italic', color: '#B5533C' }}>Soul</em></span>
+          <span style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.4rem', color: '#2B2019' }}>Gift<em style={{ fontStyle: 'italic', color: '#B5533C' }}>Soul</em></span>
           <button onClick={() => setMenuOpen(false)} style={{ width: '36px', height: '36px', borderRadius: '50%', border: '1px solid #E4D3BE', background: 'white', cursor: 'pointer' }}>✕</button>
         </div>
         {[['Browse gifts', '/marketplace'], ['Find a gift (AI)', '/find-gift'], ['Creators', '/creators']].map(([label, href]) => (
@@ -137,7 +137,7 @@ function MarketplaceInner() {
       {/* HERO */}
       <div className="gs-hero-section" style={{ background: '#2B2019', padding: 'calc(70px + 3rem) 5rem 3rem' }}>
         <p style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#C99A54', marginBottom: '1rem' }}>Handmade, with heart</p>
-        <h1 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: 'clamp(2.2rem,5vw,4.5rem)', fontWeight: 400, color: '#FBF7F2', lineHeight: 1.1, marginBottom: '1rem' }}>
+        <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 'clamp(2.2rem,5vw,4.5rem)', fontWeight: 400, color: '#FBF7F2', lineHeight: 1.1, marginBottom: '1rem' }}>
           Gifts that carry<br /><em style={{ fontStyle: 'italic', color: '#C99A54' }}>real meaning.</em>
         </h1>
         <p style={{ fontSize: '1rem', color: 'rgba(251,247,242,.5)', maxWidth: '500px', marginBottom: '2rem', lineHeight: 1.8 }}>
@@ -293,7 +293,7 @@ function MarketplaceInner() {
                   ) : '🎁'}
                 </div>
                 <div style={{ padding: '1.1rem 1.2rem' }}>
-                  <div style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.05rem', color: '#2B2019', marginBottom: '.3rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>
+                  <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.05rem', color: '#2B2019', marginBottom: '.3rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>
                   <div style={{ fontSize: '.72rem', color: '#7C6B60', marginBottom: '.4rem' }}>by {p.creators?.name || p.creators?.shop_name || 'GiftSoul creator'}</div>
                   {p.reviews?.length > 0 && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '.3rem', marginBottom: '.5rem' }}>
@@ -317,7 +317,7 @@ function MarketplaceInner() {
 
       {/* JOIN CTA */}
       <div className="gs-cta-section" style={{ background: '#B5533C', padding: '5rem', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: 'clamp(1.8rem,4vw,3.5rem)', fontWeight: 400, color: 'white', marginBottom: '1rem' }}>
+        <h2 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 'clamp(1.8rem,4vw,3.5rem)', fontWeight: 400, color: 'white', marginBottom: '1rem' }}>
           Making something?<br /><em style={{ color: 'rgba(255,255,255,.65)' }}>Sell it on GiftSoul.</em>
         </h2>
         <p style={{ fontSize: '1rem', color: 'rgba(255,255,255,.75)', marginBottom: '2rem', maxWidth: '480px', margin: '0 auto 2rem' }}>
@@ -335,7 +335,7 @@ function MarketplaceInner() {
 
       <footer style={{ background: '#2B2019', padding: '3rem 4rem 2rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-          <div style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.8rem', fontWeight: 400, color: '#FBF7F2' }}>Gift<em style={{ fontStyle: 'italic', color: '#C99A54' }}>Soul</em></div>
+          <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.8rem', fontWeight: 400, color: '#FBF7F2' }}>Gift<em style={{ fontStyle: 'italic', color: '#C99A54' }}>Soul</em></div>
           <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
             {[['Home', '/'], ['Marketplace', '/marketplace'], ['Creators', '/creators'], ['Join', '/creator-register']].map(([l, h]) => (
               <Link key={l} href={h} style={{ fontSize: '.82rem', color: 'rgba(251,247,242,.45)', textDecoration: 'none' }}>{l}</Link>

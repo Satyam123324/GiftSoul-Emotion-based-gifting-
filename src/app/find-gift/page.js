@@ -74,7 +74,7 @@ export default function FindGift() {
 
       {/* NAV */}
       <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, height: '70px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4rem', zIndex: 500, background: 'rgba(251,247,242,.95)', backdropFilter: 'blur(16px)', boxShadow: '0 1px 0 #F3E8DC' }}>
-        <Link href="/" style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.65rem', fontWeight: 400, color: '#2B2019', textDecoration: 'none' }}>
+        <Link href="/" style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.65rem', fontWeight: 400, color: '#2B2019', textDecoration: 'none' }}>
           Gift<em style={{ fontStyle: 'italic', color: '#B5533C' }}>Soul</em>
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
@@ -86,7 +86,7 @@ export default function FindGift() {
       {/* HERO */}
       <div style={{ background: '#2B2019', padding: 'calc(70px + 3rem) 5rem 3rem' }}>
         <p style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#C99A54', marginBottom: '1rem' }}>AI-powered gift matching</p>
-        <h1 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: 'clamp(2.5rem,5vw,4.5rem)', fontWeight: 400, color: '#FBF7F2', lineHeight: 1.1, marginBottom: '1rem' }}>
+        <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 'clamp(2.5rem,5vw,4.5rem)', fontWeight: 400, color: '#FBF7F2', lineHeight: 1.1, marginBottom: '1rem' }}>
           Tell us the story.<br />
           <em style={{ fontStyle: 'italic', color: '#C99A54' }}>We&apos;ll find the gift.</em>
         </h1>
@@ -141,7 +141,7 @@ export default function FindGift() {
                 🎁
               </div>
             </div>
-            <p style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.3rem', color: '#2B2019', marginBottom: '.4rem' }}>Reading your story...</p>
+            <p style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.3rem', color: '#2B2019', marginBottom: '.4rem' }}>Reading your story...</p>
             <p style={{ fontSize: '.82rem', color: '#7C6B60' }}>Our AI is detecting the emotion</p>
           </div>
         )}
@@ -227,7 +227,7 @@ export default function FindGift() {
                 transition: 'opacity .5s ease .4s, transform .5s ease .4s'
               }}
             >
-              <h2 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.8rem', fontWeight: 400, color: '#2B2019', marginBottom: '.4rem' }}>
+              <h2 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.8rem', fontWeight: 400, color: '#2B2019', marginBottom: '.4rem' }}>
                 Handpicked gifts for <em style={{ fontStyle: 'italic', color: '#B5533C' }}>{result.recipient || 'this moment'}</em>
               </h2>
               <p style={{ fontSize: '.85rem', color: '#7C6B60' }}>Matched by emotion · Made by hand in India</p>
@@ -264,7 +264,7 @@ export default function FindGift() {
                     )}
                   </div>
                   <div style={{ padding: '1.25rem', position: 'relative', zIndex: 2, background: 'white' }}>
-                    <div style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.15rem', color: '#2B2019', marginBottom: '.3rem', lineHeight: 1.3 }}>
+                    <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.15rem', color: '#2B2019', marginBottom: '.3rem', lineHeight: 1.3 }}>
                       {g.name || 'Handmade gift'}
                     </div>
                     <div style={{ fontSize: '.75rem', color: '#7C6B60', marginBottom: '.7rem' }}>
@@ -335,7 +335,7 @@ export default function FindGift() {
       {/* FOOTER */}
       <footer style={{ background: '#2B2019', padding: '3rem 4rem 2rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', paddingBottom: '2rem', marginBottom: '2rem', borderBottom: '1px solid rgba(255,255,255,.07)' }}>
-          <div style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.8rem', fontWeight: 400, color: '#FBF7F2' }}>Gift<em style={{ fontStyle: 'italic', color: '#C99A54' }}>Soul</em></div>
+          <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.8rem', fontWeight: 400, color: '#FBF7F2' }}>Gift<em style={{ fontStyle: 'italic', color: '#C99A54' }}>Soul</em></div>
           <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
             {[['Home', '/'], ['Find a gift', '/find-gift'], ['Marketplace', '/marketplace'], ['Creators', '/creators']].map(([l, h]) => (
               <Link key={l} href={h} style={{ fontSize: '.82rem', color: 'rgba(251,247,242,.45)', textDecoration: 'none' }}>{l}</Link>

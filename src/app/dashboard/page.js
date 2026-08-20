@@ -148,10 +148,10 @@ export default function Dashboard() {
       {/* SIDEBAR */}
       <div style={{ background: '#2B2019', position: 'sticky', top: 0, height: '100vh', overflow: 'auto' }}>
         <div style={{ padding: '1.5rem', borderBottom: '1px solid rgba(255,255,255,.07)', marginBottom: '1.5rem' }}>
-          <Link href="/" style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.4rem', fontWeight: 400, color: '#FBF7F2', textDecoration: 'none', display: 'block', marginBottom: '1.2rem' }}>
+          <Link href="/" style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.4rem', fontWeight: 400, color: '#FBF7F2', textDecoration: 'none', display: 'block', marginBottom: '1.2rem' }}>
             Gift<em style={{ fontStyle: 'italic', color: '#C99A54' }}>Soul</em>
           </Link>
-          <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#F3E8DC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.2rem', color: '#2B2019', marginBottom: '.7rem' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#F3E8DC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cormorant Garamond, serif', fontSize: '1.2rem', color: '#2B2019', marginBottom: '.7rem' }}>
             {(user.email || '?')[0].toUpperCase()}
           </div>
           <div style={{ fontSize: '.9rem', color: '#FBF7F2', fontWeight: 500, wordBreak: 'break-all' }}>{user.email}</div>
@@ -175,7 +175,7 @@ export default function Dashboard() {
             </button>
           ))}
           <div style={{ padding: '1.5rem', marginTop: '1rem', borderTop: '1px solid rgba(255,255,255,.07)' }}>
-            <Link href="/creator-profile" style={{ fontSize: '.78rem', color: 'rgba(251,247,242,.45)', textDecoration: 'none', display: 'block', marginBottom: '.5rem' }}>View my shop →</Link>
+            <Link href={creatorProfile?.id ? `/creator/${creatorProfile.id}` : '/creators'} style={{ fontSize: '.78rem', color: 'rgba(251,247,242,.45)', textDecoration: 'none', display: 'block', marginBottom: '.5rem' }}>View my shop →</Link>
             <Link href="/" style={{ fontSize: '.78rem', color: 'rgba(251,247,242,.45)', textDecoration: 'none', display: 'block', marginBottom: '.5rem' }}>← Back to GiftSoul</Link>
             <button
               onClick={handleLogout}
@@ -194,7 +194,7 @@ export default function Dashboard() {
         {activeTab === 'overview' && (
           <div>
             <p style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '.5rem' }}>Creator dashboard</p>
-            <h1 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>
+            <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>
               Good morning, <em style={{ fontStyle: 'italic', color: '#B5533C' }}>{user.email.split('@')[0]}</em>
             </h1>
 
@@ -202,7 +202,7 @@ export default function Dashboard() {
               {stats.map(s => (
                 <div key={s.label} style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '16px', padding: '1.25rem 1.4rem' }}>
                   <div style={{ fontSize: '.68rem', letterSpacing: '.12em', textTransform: 'uppercase', color: '#7C6B60', marginBottom: '.5rem' }}>{s.label}</div>
-                  <div style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '2.2rem', fontWeight: 400, color: '#2B2019', lineHeight: 1 }}>{s.val}</div>
+                  <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.2rem', fontWeight: 400, color: '#2B2019', lineHeight: 1 }}>{s.val}</div>
                   <div style={{ fontSize: '.72rem', marginTop: '.4rem', color: s.up === true ? '#4A6B3C' : s.up === false ? '#B5533C' : '#7C6B60' }}>{s.change}</div>
                 </div>
               ))}
@@ -217,7 +217,7 @@ export default function Dashboard() {
 
             <div style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', padding: '1.5rem', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.2rem' }}>
-                <div style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '1.3rem', color: '#2B2019' }}>Recent enquiries</div>
+                <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.3rem', color: '#2B2019' }}>Recent enquiries</div>
                 <button onClick={() => setActiveTab('enquiries')} style={{ fontSize: '.78rem', color: '#B5533C', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>View all →</button>
               </div>
               {enquiries.slice(0, 3).map((e, i) => (
@@ -238,7 +238,7 @@ export default function Dashboard() {
         {activeTab === 'orders' && (
           <div>
             <p style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '.5rem' }}>Real, paid orders</p>
-            <h1 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>Your <em style={{ color: '#B5533C' }}>orders</em></h1>
+            <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>Your <em style={{ color: '#B5533C' }}>orders</em></h1>
 
             {!creatorProfile && (
               <p style={{ fontSize: '.85rem', color: '#7C6B60' }}>Complete your creator profile to start receiving orders.</p>
@@ -281,7 +281,7 @@ export default function Dashboard() {
         {activeTab === 'enquiries' && (
           <div>
             <p style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '.5rem' }}>Inbox</p>
-            <h1 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>Your <em style={{ color: '#B5533C' }}>enquiries</em></h1>
+            <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>Your <em style={{ color: '#B5533C' }}>enquiries</em></h1>
             <div style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', padding: '1.5rem' }}>
               {enquiries.map((e, i) => (
                 <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr auto auto auto', gap: '1rem', alignItems: 'center', padding: '.9rem 0', borderBottom: i < enquiries.length - 1 ? '1px solid #E4D3BE' : 'none' }}>
@@ -307,7 +307,7 @@ export default function Dashboard() {
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
                 <p style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '.5rem' }}>Listings</p>
-                <h1 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019' }}>Your <em style={{ color: '#B5533C' }}>gift listings</em></h1>
+                <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019' }}>Your <em style={{ color: '#B5533C' }}>gift listings</em></h1>
               </div>
               {!showAddForm && (
                 <button
@@ -577,7 +577,7 @@ export default function Dashboard() {
         {activeTab === 'profile' && (
           <div>
             <p style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '.5rem' }}>Settings</p>
-            <h1 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>Edit your <em style={{ color: '#B5533C' }}>profile</em></h1>
+            <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>Edit your <em style={{ color: '#B5533C' }}>profile</em></h1>
             <div style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', padding: '1.75rem' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                 {[['First name', ''], ['Last name', ''], ['Shop name', ''], ['City', '']].map(([label, val]) => (
