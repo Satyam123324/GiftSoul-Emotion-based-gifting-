@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation'
 import { CATEGORIES, categoryLabel, RECIPIENTS } from '../lib/constants'
 import { getWishlist, getRecentlyViewed } from '../lib/wishlist'
 import AccountMenu from '../components/AccountMenu'
+import { giftImageFor } from '../lib/giftImages'
 
 const EMOTIONS = ['all', 'love', 'gratitude', 'celebration', 'comfort', 'self-care']
 const OCCASIONS = ['all', 'birthday', 'anniversary', 'wedding', 'babyshower', 'graduation', 'housewarming', 'diwali', 'rakhi', 'karva-chauth', 'eid', 'christmas', 'new-year']
@@ -239,7 +240,7 @@ function MarketplaceInner() {
                   {p.images?.[0] ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={p.images[0]} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  ) : '🎁'}
+                  ) : (<img src={giftImageFor(p.id || p.name)} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
                 </div>
                 <div style={{ padding: '.6rem .8rem' }}>
                   <div style={{ fontSize: '.78rem', color: '#2B2019', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>
@@ -290,7 +291,7 @@ function MarketplaceInner() {
                   {p.images?.[0] ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={p.images[0]} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  ) : '🎁'}
+                  ) : (<img src={giftImageFor(p.id || p.name)} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
                 </div>
                 <div style={{ padding: '1.1rem 1.2rem' }}>
                   <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.05rem', color: '#2B2019', marginBottom: '.3rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>

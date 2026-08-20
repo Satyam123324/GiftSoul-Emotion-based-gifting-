@@ -6,6 +6,7 @@ import { getRemindersSorted } from './lib/reminders'
 import AccountMenu from './components/AccountMenu'
 import GiftBox3D from './components/GiftBox3D'
 import { useAuth, signOut } from './lib/useAuth'
+import { giftImageFor } from './lib/giftImages'
 
 const EMOTIONS = [
   'love', 'grief', 'celebration', 'gratitude', 'nostalgia',
@@ -88,7 +89,12 @@ function HeroDecorativePanel({ cards = [] }) {
           transition: 'transform .1s linear',
           animation: `cardFloat ${3 + i * 0.8}s ${c.delay} ease-in-out infinite`,
         }}>
-          <div style={{ fontSize: '1.8rem', marginBottom: '.5rem' }}>{c.icon}</div>
+          {c.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={c.image} alt={c.name} style={{ width: '100%', height: '78px', objectFit: 'cover', borderRadius: '10px', marginBottom: '.6rem' }} />
+          ) : (
+            <div style={{ fontSize: '1.8rem', marginBottom: '.5rem' }}>{c.icon}</div>
+          )}
           <div style={{ fontSize: '.65rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#C99A54', marginBottom: '.3rem' }}>{c.label}</div>
           <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1rem', color: '#2B2019' }}>{c.name}</div>
           <div style={{ fontSize: '.8rem', color: '#B5533C', marginTop: '.2rem' }}>{c.price}</div>
@@ -125,6 +131,7 @@ export default function Home() {
           id: p.id,
           href: `/product/${p.id}`,
           icon: categoryIcon(p.category),
+          image: (p.images && p.images[0]) || giftImageFor(p.id || p.name),
           bg: BG[i % BG.length],
           emotion: (p.emotion_tags || []).slice(0, 2).map(cap).join(' · ') || categoryLabel(p.category),
           name: p.name,
@@ -193,6 +200,7 @@ export default function Home() {
   // Fill the hero's floating cards with real featured products.
   const floatingCards = featured.slice(0, 3).map((g, i) => ({
     icon: g.icon || '🎁',
+    image: g.image,
     label: g.emotion ? `For ${g.emotion.split(' · ')[0].toLowerCase()}` : 'Featured',
     name: g.name,
     price: g.price,
@@ -597,7 +605,10 @@ export default function Home() {
               style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', overflow: 'hidden', textDecoration: 'none', display: 'block', transition: 'all .25s', transitionDelay: `${i * .1}s` }}
               onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(43,32,25,.1)' }}
               onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}>
-              <div style={{ height: '220px', background: g.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '56px' }}>{g.icon}</div>
+              <div style={{ height: '220px', background: g.bg, overflow: 'hidden' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={g.image || giftImageFor(g.id || g.name)} alt={g.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              </div>
               <div style={{ padding: '1.25rem' }}>
                 <div style={{ fontSize: '.65rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '.5rem' }}>{g.emotion}</div>
                 <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.2rem', color: '#2B2019', marginBottom: '.3rem' }}>{g.name}</div>

@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
+import { giftImageFor } from '../lib/giftImages'
 
 export default function Product() {
   const [qty, setQty] = useState(1)
@@ -60,8 +61,9 @@ export default function Product() {
 
         {/* GALLERY */}
         <div className="gs-gallery" style={{ position: 'sticky', top: '90px', height: 'fit-content' }}>
-          <div style={{ width: '100%', aspectRatio: '1', background: '#F3E8DC', borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '100px', border: '1px solid #E4D3BE' }}>
-            🕯️
+          <div style={{ width: '100%', aspectRatio: '1', background: '#F3E8DC', borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '100px', border: '1px solid #E4D3BE', overflow: 'hidden' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={giftImageFor('product-landing')} alt="Handmade gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
         </div>
 
