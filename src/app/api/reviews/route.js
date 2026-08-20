@@ -10,8 +10,17 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url)
     const productId = searchParams.get('product_id')
 
+    // No product_id -> recent reviews that have written text, for the homepage
+    // testimonials wall.
     if (!productId) {
-      return Response.json({ error: 'product_id is required' }, { status: 400 })
+      const { data, error } = await supabase
+        .from('reviews')
+        .select('id, buyer_name, rating, comment, created_at, products(name)')
+        .neq('comment', '')
+        .order('created_at', { ascending: false })
+        .limit(6)
+      if (error) throw error
+      return Response.json({ reviews: data || [] })
     }
 
     const { data, error } = await supabase

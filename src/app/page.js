@@ -13,35 +13,15 @@ const EMOTIONS = [
   'pride', 'comfort', 'achievement'
 ]
 
-const FLOATING_CARDS = [
-  { icon: '🕯️', label: 'For celebration', name: 'Soy candle', price: '₹480', by: "Sneha's Nook", top: '18%', left: '8%', rot: '-4deg', delay: '0s' },
-  { icon: '🌿', label: 'For gratitude', name: 'Macramé art', price: '₹1,200', by: 'Thread & Knot', top: '44%', right: '6%', rot: '3deg', delay: '.15s' },
-  { icon: '💌', label: 'For love', name: 'Resin box', price: '₹890', by: 'Crystal Craft', bottom: '16%', left: '14%', rot: '-2deg', delay: '.3s' },
+// Layout-only positions for the hero's floating cards. They're filled with
+// real products at runtime — no fake data.
+const CARD_POSITIONS = [
+  { top: '18%', left: '8%', rot: '-4deg', delay: '0s' },
+  { top: '44%', right: '6%', rot: '3deg', delay: '.15s' },
+  { bottom: '16%', left: '14%', rot: '-2deg', delay: '.3s' },
 ]
 
-const FEATURED = [
-  { icon: '🕯️', bg: '#F3E8DC', emotion: 'Celebration · Self-care', name: 'Hand-poured lavender soy candle', by: "Sneha's Nook · Jaipur", price: '₹480', lead: '5 days' },
-  { icon: '👜', bg: '#EAF1F7', emotion: 'Pride · Self-care', name: 'Hand-embroidered sling purse', by: 'Kalakari Studio · Lucknow', price: '₹1,150', lead: '6 days' },
-  { icon: '🥻', bg: '#F9EAE6', emotion: 'Celebration · Nostalgia', name: 'Hand block-printed designer kurta', by: 'Ranga Textiles · Jaipur', price: '₹1,850', lead: '7 days' },
-  { icon: '🍫', bg: '#EAF3E1', emotion: 'Gratitude · Celebration', name: 'Assorted handmade chocolate hamper', by: 'Cocoa Tales · Mumbai', price: '₹899', lead: '2 days' },
-  { icon: '🪔', bg: '#F7EAC8', emotion: 'Celebration · Gratitude', name: 'Diwali festive gift box', by: 'Utsav Crafts · Ahmedabad', price: '₹1,299', lead: '4 days' },
-  { icon: '💍', bg: '#F9EAE6', emotion: 'Love · Pride', name: 'Oxidised silver jhumka earrings', by: 'Chandi Crafts · Jodhpur', price: '₹650', lead: '3 days' },
-]
-
-const CREATORS = [
-  { init: 'S', name: 'Sneha Patel', city: 'Jaipur', craft: 'Soy candles', bg: '#F3E8DC' },
-  { init: 'M', name: 'Meera Krishnan', city: 'Kochi', craft: 'Macramé', bg: '#EAF3E1' },
-  { init: 'P', name: 'Priya Sharma', city: 'Pune', craft: 'Resin art', bg: '#F9EAE6' },
-  { init: 'A', name: 'Arjun Nair', city: 'Bengaluru', craft: 'Pottery', bg: '#EAF1F7' },
-]
-
-const TESTIMONIALS = [
-  { stars: '★★★★★', text: 'I typed three sentences about my mother\'s retirement and GiftSoul found her the most perfect pottery bowl. She cried when she opened it.', name: 'Riya Desai', city: 'Mumbai' },
-  { stars: '★★★★★', text: 'Every gift I\'ve given from here has made someone cry — in the best possible way. The emotion matching is scary accurate.', name: 'Kabir Mehta', city: 'Delhi' },
-  { stars: '★★★★★', text: 'As a creator, GiftSoul brings me buyers who actually understand what I make. Every sale feels meaningful.', name: 'Sneha Patel', city: 'Jaipur (creator)' },
-]
-
-function HeroDecorativePanel() {
+function HeroDecorativePanel({ cards = [] }) {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
 
   useEffect(() => {
@@ -93,7 +73,7 @@ function HeroDecorativePanel() {
       <GiftBox3D />
 
       {/* Parallax gift cards */}
-      {FLOATING_CARDS.map((c, i) => (
+      {cards.map((c, i) => (
         <div key={c.name} style={{
           position: 'absolute',
           zIndex: 2,
@@ -126,8 +106,9 @@ export default function Home() {
   const { user } = useAuth()
   const [moreMenuOpen, setMoreMenuOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
-  const [featured, setFeatured] = useState(FEATURED)
-  const [creators, setCreators] = useState(CREATORS)
+  const [featured, setFeatured] = useState([])
+  const [creators, setCreators] = useState([])
+  const [testimonials, setTestimonials] = useState([])
 
   // Show real products/creators from the database; fall back to the static
   // samples above while the marketplace is still empty.
@@ -165,8 +146,24 @@ export default function Home() {
           init: ((c.name || c.shop_name || '?').trim()[0] || '?').toUpperCase(),
           bg: BG[i % BG.length],
           name: c.name || c.shop_name || 'A maker',
+          shop_name: c.shop_name || '',
+          bio: c.bio || '',
           city: c.city || '',
           craft: (c.craft_tags && c.craft_tags[0]) || c.shop_name || 'Handmade',
+        })))
+      })
+      .catch(() => {})
+
+    // Real testimonials from written reviews.
+    fetch('/api/reviews')
+      .then(r => r.json())
+      .then(d => {
+        const list = (d.reviews || []).filter(r => (r.comment || '').trim())
+        setTestimonials(list.map(r => ({
+          stars: '★'.repeat(Math.max(1, Math.min(5, r.rating || 5))),
+          text: r.comment,
+          name: r.buyer_name || 'A GiftSoul buyer',
+          city: r.products?.name ? `on ${r.products.name}` : '',
         })))
       })
       .catch(() => {})
@@ -191,7 +188,17 @@ export default function Home() {
     )
     document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el))
     return () => obs.disconnect()
-  }, [featured, creators])
+  }, [featured, creators, testimonials])
+
+  // Fill the hero's floating cards with real featured products.
+  const floatingCards = featured.slice(0, 3).map((g, i) => ({
+    icon: g.icon || '🎁',
+    label: g.emotion ? `For ${g.emotion.split(' · ')[0].toLowerCase()}` : 'Featured',
+    name: g.name,
+    price: g.price,
+    by: g.by,
+    ...CARD_POSITIONS[i],
+  }))
 
   return (
     <div style={{ minHeight: '100vh', background: '#FBF7F2', overflowX: 'hidden' }}>
@@ -419,12 +426,12 @@ export default function Home() {
         </div>
 
         {/* Right — animated decorative panel (isolated: mouse tracking lives in its own component so moving the mouse doesn't re-render the whole homepage) */}
-        <HeroDecorativePanel />
+        <HeroDecorativePanel cards={floatingCards} />
       </section>
 
       {/* ── TRUST STRIP ─────────────────────────────────── */}
       <div style={{ background: '#F3E8DC', borderTop: '1px solid #E4D3BE', borderBottom: '1px solid #E4D3BE', padding: '1.25rem 4rem', display: 'flex', gap: '3rem', alignItems: 'center', flexWrap: 'wrap', overflowX: 'auto' }}>
-        {[['200+', 'verified creators'], ['AI-powered', 'emotion matching'], ['Ships', 'across India'], ['Every gift', 'made by hand'], ['Custom orders', 'welcome']].map(([strong, text], i) => (
+        {[['Verified', 'creators & makers'], ['AI-powered', 'emotion matching'], ['Ships', 'across India'], ['Every gift', 'made by hand'], ['Custom orders', 'welcome']].map(([strong, text], i) => (
           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '.6rem', whiteSpace: 'nowrap' }}>
             {i > 0 && <div style={{ width: 4, height: 4, borderRadius: '50%', background: '#C99A54', flexShrink: 0, marginRight: '-.4rem' }} />}
             <strong style={{ fontSize: '.82rem', color: '#2B2019' }}>{strong}</strong>
@@ -600,6 +607,9 @@ export default function Home() {
             </Link>
           ))}
         </div>
+        {featured.length === 0 && (
+          <p style={{ fontSize: '.9rem', color: '#7C6B60' }}>New gifts are being added — browse the full marketplace to see everything.</p>
+        )}
       </section>
 
       {/* ── CREATORS ────────────────────────────────────── */}
@@ -623,11 +633,14 @@ export default function Home() {
             </Link>
           ))}
         </div>
+        {creators.length === 0 && (
+          <p style={{ fontSize: '.9rem', color: 'rgba(251,247,242,.55)', marginBottom: '2rem' }}>Our makers are just getting started — browse all creators to meet them.</p>
+        )}
         <div className="reveal" style={{ textAlign: 'center' }}>
           <Link href="/creators" style={{ display: 'inline-block', padding: '.85rem 2.2rem', border: '1px solid rgba(251,247,242,.3)', borderRadius: '2rem', color: '#FBF7F2', textDecoration: 'none', fontSize: '.82rem', transition: 'all .2s' }}
             onMouseEnter={e => e.currentTarget.style.borderColor = '#C99A54'}
             onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(251,247,242,.3)'}>
-            Browse all 200+ creators →
+            Browse all creators →
           </Link>
         </div>
       </section>
@@ -709,25 +722,24 @@ export default function Home() {
         <h2 className="reveal" style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: 'clamp(2rem,3.5vw,3.2rem)', fontWeight: 300, color: '#2B2019', marginBottom: '3rem' }}>
           Trusted creators, <em style={{ fontStyle: 'italic', color: '#B5533C' }}>real stories</em>
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
-          {[
-            { init: 'S', name: "Sneha's Nook", by: 'Sneha · Jaipur, India', quote: 'GiftSoul makes custom orders so easy to manage. Clear briefs, on-time payouts, and buyers who truly value handmade work.', bg: '#F3E8DC' },
-            { init: 'M', name: 'Thread & Knot', by: 'Meera · Kochi, India', quote: 'We love how GiftSoul handles personalised gifting. The brief is clear, support is responsive, and buyers keep coming back.', bg: '#EAF3E1' },
-          ].map((s, i) => (
-            <div key={s.name} className="reveal" style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', padding: '2rem', transitionDelay: `${i * .1}s` }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.2rem' }}>
-                <div style={{ width: 52, height: 52, borderRadius: '50%', background: s.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cormorant Garamond, serif', fontSize: '1.3rem', color: '#2B2019', flexShrink: 0 }}>{s.init}</div>
-                <div>
-                  <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.1rem', color: '#2B2019' }}>{s.name}</div>
-                  <div style={{ fontSize: '.75rem', color: '#7C6B60' }}>{s.by}</div>
+        {creators.length > 0 && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+            {creators.slice(0, 3).map((s, i) => (
+              <div key={s.id || s.name} className="reveal" style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', padding: '2rem', transitionDelay: `${i * .1}s` }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.2rem' }}>
+                  <div style={{ width: 52, height: 52, borderRadius: '50%', background: s.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cormorant Garamond, serif', fontSize: '1.3rem', color: '#2B2019', flexShrink: 0 }}>{s.init}</div>
+                  <div>
+                    <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.1rem', color: '#2B2019' }}>{s.shop_name || s.name}</div>
+                    <div style={{ fontSize: '.75rem', color: '#7C6B60' }}>{s.name}{s.city ? ` · ${s.city}` : ''}</div>
+                  </div>
                 </div>
+                <p style={{ fontFamily: 'Cormorant Garamond, serif', fontStyle: 'italic', fontSize: '1.05rem', lineHeight: 1.7, color: '#2B2019' }}>
+                  &ldquo;{s.bio || `Handcrafted ${(s.craft || 'gifts').toLowerCase()}, made with heart.`}&rdquo;
+                </p>
               </div>
-              <p style={{ fontFamily: 'Cormorant Garamond, serif', fontStyle: 'italic', fontSize: '1.05rem', lineHeight: 1.7, color: '#2B2019' }}>
-                &ldquo;{s.quote}&rdquo;
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
         <div className="reveal" style={{ marginTop: '2.5rem' }}>
           <Link href="/creator-register" style={{ fontSize: '.85rem', color: '#B5533C', textDecoration: 'none', borderBottom: '1px solid #B5533C' }}>
             Join our seller community →
@@ -735,7 +747,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── TESTIMONIALS ────────────────────────────────── */}
+      {/* ── TESTIMONIALS (real reviews; hidden until there are some) ── */}
+      {testimonials.length > 0 && (
       <section style={{ padding: '7rem 5rem', background: '#F3E8DC' }}>
         <p className="reveal" style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '.6rem' }}>
           <span style={{ display: 'block', width: 24, height: 1, background: '#B5533C' }} />What people say
@@ -744,18 +757,19 @@ export default function Home() {
           Stories behind <em style={{ fontStyle: 'italic', color: '#B5533C' }}>the gifts</em>
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-          {TESTIMONIALS.map((t, i) => (
-            <div key={t.name} className="reveal"
+          {testimonials.map((t, i) => (
+            <div key={i} className="reveal"
               style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', padding: '2rem', transitionDelay: `${i * .1}s` }}>
               <div style={{ color: '#B5533C', marginBottom: '1rem', fontSize: '.9rem' }}>{t.stars}</div>
               <p style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.05rem', lineHeight: 1.7, color: '#2B2019', marginBottom: '1.2rem', fontStyle: 'italic' }}>{t.text}</p>
               <div style={{ fontSize: '.78rem', color: '#7C6B60' }}>
-                <strong style={{ color: '#2B2019', fontWeight: 500 }}>{t.name}</strong> · {t.city}
+                <strong style={{ color: '#2B2019', fontWeight: 500 }}>{t.name}</strong>{t.city ? ` · ${t.city}` : ''}
               </div>
             </div>
           ))}
         </div>
       </section>
+      )}
 
       {/* ── CTA ─────────────────────────────────────────── */}
       <section style={{ padding: '7rem 5rem', textAlign: 'center', background: '#B5533C', position: 'relative', overflow: 'hidden' }}>
