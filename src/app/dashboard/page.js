@@ -95,6 +95,51 @@ export default function Dashboard() {
     { id: 'profile', label: '👤 Edit profile' },
   ]
 
+  // ---- Edit profile (real, pre-filled + saved) ----
+  const [profileForm, setProfileForm] = useState({ name: '', shop_name: '', city: '', instagram: '', bio: '', photo_url: '', cover_url: '' })
+  const [profileSaving, setProfileSaving] = useState(false)
+  const [profileSaved, setProfileSaved] = useState(false)
+  const [profileError, setProfileError] = useState('')
+
+  useEffect(() => {
+    if (!creatorProfile) return
+    setProfileForm({
+      name: creatorProfile.name || '',
+      shop_name: creatorProfile.shop_name || '',
+      city: creatorProfile.city || '',
+      instagram: creatorProfile.instagram || '',
+      bio: creatorProfile.bio || '',
+      photo_url: creatorProfile.photo_url || '',
+      cover_url: creatorProfile.cover_url || '',
+    })
+  }, [creatorProfile])
+
+  const updateProfile = (k, v) => setProfileForm(f => ({ ...f, [k]: v }))
+
+  async function handleSaveProfile() {
+    if (!user) return
+    setProfileSaving(true); setProfileError(''); setProfileSaved(false)
+    try {
+      const res = await fetch('/api/creators', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: user.id, ...profileForm, is_active: true }),
+      })
+      const data = await res.json()
+      if (data.error) {
+        setProfileError(data.error)
+      } else {
+        setCreatorProfile(data.creator || creatorProfile)
+        setProfileSaved(true)
+        setTimeout(() => setProfileSaved(false), 3000)
+      }
+    } catch {
+      setProfileError('Could not save. Please try again.')
+    } finally {
+      setProfileSaving(false)
+    }
+  }
+
   async function handleSaveProduct() {
     if (!newProduct.name.trim() || !newProduct.price.trim()) {
       setSaveError('Please add a product name and price.')
@@ -603,25 +648,46 @@ export default function Dashboard() {
           <div>
             <p style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '.5rem' }}>Settings</p>
             <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>Edit your <em style={{ color: '#B5533C' }}>profile</em></h1>
+            {!creatorProfile && (
+              <p style={{ fontSize: '.85rem', color: '#7C6B60', marginBottom: '1rem' }}>Loading your profile…</p>
+            )}
             <div style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', padding: '1.75rem' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-                {[['First name', ''], ['Last name', ''], ['Shop name', ''], ['City', '']].map(([label, val]) => (
-                  <div key={label}>
-                    <label style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', display: 'block', marginBottom: '.4rem' }}>{label}</label>
-                    <input defaultValue={val} style={{ width: '100%', border: '1px solid #E4D3BE', borderRadius: '8px', padding: '.65rem 1rem', fontFamily: 'DM Sans, sans-serif', fontSize: '.9rem', background: 'white', color: '#2B2019', outline: 'none' }} />
-                  </div>
-                ))}
+                <div>
+                  <label style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', display: 'block', marginBottom: '.4rem' }}>Profile photo</label>
+                  <ImageUpload bucket="creator-photos" folder="new-creators" label="Change your photo" onUploaded={(url) => updateProfile('photo_url', url)} />
+                </div>
+                <div>
+                  <label style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', display: 'block', marginBottom: '.4rem' }}>Cover / shop banner</label>
+                  <ImageUpload bucket="creator-photos" folder="covers" label="Change cover photo" onUploaded={(url) => updateProfile('cover_url', url)} />
+                </div>
               </div>
-              <div style={{ marginBottom: '1rem' }}>
-                <label style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', display: 'block', marginBottom: '.4rem' }}>Instagram (optional)</label>
-                <input placeholder="https://instagram.com/yourhandle" style={{ width: '100%', border: '1px solid #E4D3BE', borderRadius: '8px', padding: '.65rem 1rem', fontFamily: 'DM Sans, sans-serif', fontSize: '.9rem', background: 'white', color: '#2B2019', outline: 'none' }} />
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+                <div>
+                  <label style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', display: 'block', marginBottom: '.4rem' }}>Your name</label>
+                  <input value={profileForm.name} onChange={e => updateProfile('name', e.target.value)} style={{ width: '100%', border: '1px solid #E4D3BE', borderRadius: '8px', padding: '.65rem 1rem', fontFamily: 'DM Sans, sans-serif', fontSize: '.9rem', background: 'white', color: '#2B2019', outline: 'none' }} />
+                </div>
+                <div>
+                  <label style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', display: 'block', marginBottom: '.4rem' }}>Shop name</label>
+                  <input value={profileForm.shop_name} onChange={e => updateProfile('shop_name', e.target.value)} style={{ width: '100%', border: '1px solid #E4D3BE', borderRadius: '8px', padding: '.65rem 1rem', fontFamily: 'DM Sans, sans-serif', fontSize: '.9rem', background: 'white', color: '#2B2019', outline: 'none' }} />
+                </div>
+                <div>
+                  <label style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', display: 'block', marginBottom: '.4rem' }}>City</label>
+                  <input value={profileForm.city} onChange={e => updateProfile('city', e.target.value)} style={{ width: '100%', border: '1px solid #E4D3BE', borderRadius: '8px', padding: '.65rem 1rem', fontFamily: 'DM Sans, sans-serif', fontSize: '.9rem', background: 'white', color: '#2B2019', outline: 'none' }} />
+                </div>
+                <div>
+                  <label style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', display: 'block', marginBottom: '.4rem' }}>Instagram (optional)</label>
+                  <input value={profileForm.instagram} onChange={e => updateProfile('instagram', e.target.value)} placeholder="https://instagram.com/yourhandle" style={{ width: '100%', border: '1px solid #E4D3BE', borderRadius: '8px', padding: '.65rem 1rem', fontFamily: 'DM Sans, sans-serif', fontSize: '.9rem', background: 'white', color: '#2B2019', outline: 'none' }} />
+                </div>
               </div>
               <div style={{ marginBottom: '1rem' }}>
                 <label style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', display: 'block', marginBottom: '.4rem' }}>Your story (bio)</label>
-                <textarea rows={5} placeholder="Tell your story..." style={{ width: '100%', border: '1px solid #E4D3BE', borderRadius: '8px', padding: '.65rem 1rem', fontFamily: 'DM Sans, sans-serif', fontSize: '.9rem', resize: 'vertical', lineHeight: 1.6 }} />
+                <textarea rows={5} value={profileForm.bio} onChange={e => updateProfile('bio', e.target.value)} placeholder="Tell your story..." style={{ width: '100%', border: '1px solid #E4D3BE', borderRadius: '8px', padding: '.65rem 1rem', fontFamily: 'DM Sans, sans-serif', fontSize: '.9rem', resize: 'vertical', lineHeight: 1.6, color: '#2B2019' }} />
               </div>
-              <button onClick={() => alert('Profile saved!')} style={{ padding: '.7rem 2rem', background: '#B5533C', color: 'white', border: 'none', borderRadius: '2rem', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif', fontSize: '.85rem', fontWeight: 500 }}>
-                Save changes
+              {profileError && <p style={{ fontSize: '.82rem', color: '#B5533C', marginBottom: '.8rem' }}>{profileError}</p>}
+              {profileSaved && <p style={{ fontSize: '.82rem', color: '#4A6B3C', marginBottom: '.8rem' }}>✓ Profile saved.</p>}
+              <button onClick={handleSaveProfile} disabled={profileSaving || !creatorProfile} style={{ padding: '.7rem 2rem', background: '#B5533C', color: 'white', border: 'none', borderRadius: '2rem', cursor: profileSaving ? 'not-allowed' : 'pointer', fontFamily: 'DM Sans, sans-serif', fontSize: '.85rem', fontWeight: 500, opacity: profileSaving ? 0.7 : 1 }}>
+                {profileSaving ? 'Saving…' : 'Save changes'}
               </button>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { CATEGORIES, RECIPIENTS, categoryIcon, categoryLabel } from './lib/const
 import { getRemindersSorted } from './lib/reminders'
 import AccountMenu from './components/AccountMenu'
 import GiftBox3D from './components/GiftBox3D'
+import { useAuth, signOut } from './lib/useAuth'
 
 const EMOTIONS = [
   'love', 'grief', 'celebration', 'gratitude', 'nostalgia',
@@ -122,6 +123,7 @@ export default function Home() {
   const [story, setStory] = useState('')
   const [showResult, setShowResult] = useState(false)
   const [upcomingReminder, setUpcomingReminder] = useState(null)
+  const { user } = useAuth()
   const [moreMenuOpen, setMoreMenuOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [featured, setFeatured] = useState(FEATURED)
@@ -302,14 +304,29 @@ export default function Home() {
             </Link>
           ))}
           <div style={{ display: 'flex', gap: '.7rem', marginTop: '1.1rem' }}>
-            <Link href="/login" onClick={() => setMobileNavOpen(false)}
-              style={{ flex: 1, textAlign: 'center', padding: '.75rem', border: '1px solid #B5533C', borderRadius: '2rem', color: '#B5533C', textDecoration: 'none', fontSize: '.85rem', fontWeight: 500 }}>
-              Log in
-            </Link>
-            <Link href="/creator-register" onClick={() => setMobileNavOpen(false)}
-              style={{ flex: 1, textAlign: 'center', padding: '.75rem', background: '#2B2019', color: '#FBF7F2', borderRadius: '2rem', textDecoration: 'none', fontSize: '.85rem', fontWeight: 500 }}>
-              Join as creator
-            </Link>
+            {user ? (
+              <>
+                <Link href="/dashboard" onClick={() => setMobileNavOpen(false)}
+                  style={{ flex: 1, textAlign: 'center', padding: '.75rem', border: '1px solid #B5533C', borderRadius: '2rem', color: '#B5533C', textDecoration: 'none', fontSize: '.85rem', fontWeight: 500 }}>
+                  Dashboard
+                </Link>
+                <button onClick={async () => { await signOut(); setMobileNavOpen(false) }}
+                  style={{ flex: 1, padding: '.75rem', background: '#2B2019', color: '#FBF7F2', border: 'none', borderRadius: '2rem', fontSize: '.85rem', fontWeight: 500, cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link href="/login" onClick={() => setMobileNavOpen(false)}
+                  style={{ flex: 1, textAlign: 'center', padding: '.75rem', border: '1px solid #B5533C', borderRadius: '2rem', color: '#B5533C', textDecoration: 'none', fontSize: '.85rem', fontWeight: 500 }}>
+                  Log in
+                </Link>
+                <Link href="/creator-register" onClick={() => setMobileNavOpen(false)}
+                  style={{ flex: 1, textAlign: 'center', padding: '.75rem', background: '#2B2019', color: '#FBF7F2', borderRadius: '2rem', textDecoration: 'none', fontSize: '.85rem', fontWeight: 500 }}>
+                  Join as creator
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}
