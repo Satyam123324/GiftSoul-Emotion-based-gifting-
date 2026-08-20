@@ -9,10 +9,15 @@ export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url)
     const userId = searchParams.get('user_id')
+    const id = searchParams.get('id')
 
     let query = supabase.from('creators').select('*')
 
-    if (userId) {
+    if (id) {
+      // Fetch one creator by id regardless of active status (used by the
+      // public creator page and "View my shop", so pending profiles load too).
+      query = query.eq('id', id)
+    } else if (userId) {
       // Fetch this specific user's own creator profile (used by dashboard)
       query = query.eq('user_id', userId)
     } else {
@@ -24,7 +29,7 @@ export async function GET(request) {
 
     if (error) throw error
 
-    if (userId) {
+    if (id || userId) {
       return Response.json({ creator: data?.[0] || null })
     }
     return Response.json({ creators: data })
@@ -51,6 +56,7 @@ export async function POST(request) {
         instagram: body.instagram || null,
         whatsapp: body.whatsapp || null,
         photo_url: body.photo_url || null,
+        cover_url: body.cover_url || null,
         is_active: body.is_active !== undefined ? body.is_active : false,
         is_verified: false,
       }])
@@ -74,7 +80,7 @@ export async function PATCH(request) {
     }
 
     const updateFields = {}
-    const allowed = ['name', 'shop_name', 'bio', 'city', 'craft_tags', 'emotion_tags', 'instagram', 'whatsapp', 'photo_url', 'is_active']
+    const allowed = ['name', 'shop_name', 'bio', 'city', 'craft_tags', 'emotion_tags', 'instagram', 'whatsapp', 'photo_url', 'cover_url', 'is_active']
     for (const key of allowed) {
       if (body[key] !== undefined) updateFields[key] = body[key]
     }

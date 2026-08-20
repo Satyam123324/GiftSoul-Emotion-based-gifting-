@@ -32,18 +32,17 @@ export default function CreatorProfile({ params }) {
     setLoading(true)
     setError('')
     try {
-      const [creatorsRes, productsRes] = await Promise.all([
-        fetch('/api/creators'),
+      const [creatorRes, productsRes] = await Promise.all([
+        fetch(`/api/creators?id=${id}`),
         fetch(`/api/products?creator_id=${id}`),
       ])
-      const creatorsData = await creatorsRes.json()
+      const creatorData = await creatorRes.json()
       const productsData = await productsRes.json()
 
-      const match = (creatorsData.creators || []).find(c => c.id === id)
-      if (!match) {
+      if (!creatorData.creator) {
         setError('This creator could not be found.')
       } else {
-        setCreator(match)
+        setCreator(creatorData.creator)
         setProducts(productsData.products || [])
       }
     } catch (e) {
@@ -93,7 +92,7 @@ export default function CreatorProfile({ params }) {
 
       {!loading && !error && creator && (
         <>
-          <div style={{ background: '#2B2019', padding: 'calc(70px + 3rem) 5rem 3rem' }}>
+          <div style={{ background: creator.cover_url ? `linear-gradient(rgba(43,32,25,.72), rgba(43,32,25,.78)), url(${creator.cover_url}) center / cover no-repeat` : '#2B2019', padding: 'calc(70px + 3rem) 5rem 3rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
               {creator.photo_url ? (
                 // eslint-disable-next-line @next/next/no-img-element

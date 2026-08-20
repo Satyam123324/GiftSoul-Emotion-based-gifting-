@@ -10,7 +10,7 @@ const EMOTIONS = ['Love & romance', 'Grief & comfort', 'Celebration', 'Gratitude
 
 export default function CreatorRegister() {
   const [step, setStep] = useState(0)
-  const [form, setForm] = useState({fname:'',lname:'',shop:'',city:'',tagline:'',bio:'',instagram:'',crafts:[],emotions:[],photo_url:''})
+  const [form, setForm] = useState({fname:'',lname:'',shop:'',city:'',tagline:'',bio:'',instagram:'',crafts:[],emotions:[],photo_url:'',cover_url:''})
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
@@ -45,6 +45,8 @@ export default function CreatorRegister() {
         emotion_tags: form.emotions,
         instagram: form.instagram,
         photo_url: form.photo_url || null,
+        cover_url: form.cover_url || null,
+        is_active: true, // go live immediately on completing the profile
       }
 
       // Signing up as a creator already created a blank row for this user, so
@@ -75,8 +77,8 @@ export default function CreatorRegister() {
   if (submitted) return (
     <div style={{ minHeight: '100vh', background: '#FBF7F2', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '1.5rem', padding: '2rem', textAlign: 'center' }}>
       <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#4A6B3C', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', color: 'white' }}>✓</div>
-      <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.5rem', fontWeight: 300, color: '#2B2019' }}>You&apos;re all set, {form.fname}!</h1>
-      <p style={{ fontSize: '1rem', color: '#7C6B60', maxWidth: '400px', lineHeight: 1.7 }}>Your profile is under review. We&apos;ll email you within 24 hours when you&apos;re live on GiftSoul.</p>
+      <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.5rem', fontWeight: 300, color: '#2B2019' }}>You&apos;re live, {form.fname}!</h1>
+      <p style={{ fontSize: '1rem', color: '#7C6B60', maxWidth: '400px', lineHeight: 1.7 }}>Your profile is now on GiftSoul. Head to your dashboard to add products, or view your shop.</p>
       <Link href="/" style={{ padding: '.75rem 2rem', background: '#B5533C', color: 'white', borderRadius: '2rem', textDecoration: 'none', fontSize: '.85rem' }}>Back to GiftSoul →</Link>
     </div>
   )
@@ -110,14 +112,25 @@ export default function CreatorRegister() {
 
         {step === 0 && (
           <div style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', padding: '1.75rem' }}>
-            <div style={{ marginBottom: '1rem' }}>
-              <label style={{ fontSize: '13px', color: '#7C6B60', display: 'block', marginBottom: '5px' }}>Profile photo</label>
-              <ImageUpload
-                bucket="creator-photos"
-                folder="new-creators"
-                label="Upload your photo"
-                onUploaded={(url) => update('photo_url', url)}
-              />
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+              <div>
+                <label style={{ fontSize: '13px', color: '#7C6B60', display: 'block', marginBottom: '5px' }}>Profile photo</label>
+                <ImageUpload
+                  bucket="creator-photos"
+                  folder="new-creators"
+                  label="Upload your photo"
+                  onUploaded={(url) => update('photo_url', url)}
+                />
+              </div>
+              <div>
+                <label style={{ fontSize: '13px', color: '#7C6B60', display: 'block', marginBottom: '5px' }}>Cover / shop banner</label>
+                <ImageUpload
+                  bucket="creator-photos"
+                  folder="covers"
+                  label="Upload a cover photo"
+                  onUploaded={(url) => update('cover_url', url)}
+                />
+              </div>
             </div>
             <p style={{ fontSize: '.7rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#7C6B60', marginBottom: '1.25rem' }}>Your identity</p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
