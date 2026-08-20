@@ -106,7 +106,7 @@ export default function Following() {
                     {p.images?.[0] ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={p.images[0]} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    ) : (<img src={giftImageForCategory(p.category)} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
+                    ) : (<img src={giftImageForCategory(p.category, p.id || p.name)} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
                   </div>
                   <div style={{ padding: '.9rem 1rem' }}>
                     <div style={{ fontSize: '.85rem', color: '#2B2019' }}>{p.name}</div>

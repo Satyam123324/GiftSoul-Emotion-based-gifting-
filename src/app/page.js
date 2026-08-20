@@ -131,7 +131,7 @@ export default function Home() {
           id: p.id,
           href: `/product/${p.id}`,
           icon: categoryIcon(p.category),
-          image: (p.images && p.images[0]) || giftImageForCategory(p.category),
+          image: (p.images && p.images[0]) || giftImageForCategory(p.category, p.id || p.name),
           bg: BG[i % BG.length],
           emotion: (p.emotion_tags || []).slice(0, 2).map(cap).join(' · ') || categoryLabel(p.category),
           name: p.name,
@@ -607,7 +607,7 @@ export default function Home() {
               onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}>
               <div style={{ height: '220px', background: g.bg, overflow: 'hidden' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={g.image || giftImageForCategory(g.emotion)} alt={g.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={g.image || giftImageForCategory(g.emotion, g.id || g.name)} alt={g.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ padding: '1.25rem' }}>
                 <div style={{ fontSize: '.65rem', letterSpacing: '.1em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '.5rem' }}>{g.emotion}</div>

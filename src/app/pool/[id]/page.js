@@ -189,7 +189,7 @@ export default function PoolPage({ params }) {
               {pool.products?.images?.[0] ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={pool.products.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              ) : (<img src={giftImageForCategory(pool.products?.category)} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
+              ) : (<img src={giftImageForCategory(pool.products?.category, pool.product_id || pool.id)} alt="Gift" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
             </div>
             <div style={{ flex: 1, minWidth: '180px' }}>
               <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.3rem', color: '#2B2019' }}>{pool.products?.name || 'A handmade gift'}</div>
