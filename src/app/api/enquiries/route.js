@@ -1,4 +1,5 @@
 import { supabase } from '../../lib/supabase'
+import { supabaseAdmin } from '../../lib/supabaseAdmin'
 
 // POST send enquiry
 export async function POST(request) {
@@ -33,7 +34,14 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url)
     const creatorId = searchParams.get('creator_id')
 
-    const { data, error } = await supabase
+    if (!creatorId) {
+      return Response.json({ error: 'creator_id is required' }, { status: 400 })
+    }
+
+    // Enquiries hold buyer contact info and have no public RLS policy, so read
+    // them with the service-role admin client, filtered to this creator only —
+    // same secure pattern as /api/orders.
+    const { data, error } = await supabaseAdmin
       .from('enquiries')
       .select('*')
       .eq('creator_id', creatorId)

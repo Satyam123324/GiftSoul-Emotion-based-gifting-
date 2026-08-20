@@ -30,42 +30,67 @@ export default function Dashboard() {
   const [saveError, setSaveError] = useState('')
   const [saveSuccess, setSaveSuccess] = useState(false)
 
-  const stats = [
-    { label: 'Total earnings', val: '₹23,040', change: '↑ 18% this month', up: true },
-    { label: 'Total sales', val: '48', change: '↑ 6 this week', up: true },
-    { label: 'Profile views', val: '1,204', change: '↑ 24% this month', up: true },
-    { label: 'Avg. rating', val: '4.9 ★', change: '48 reviews', up: null },
-  ]
-
-  const enquiries = [
-    { name: 'Riya Desai', city: 'Mumbai', msg: "Something warm for my mum's retirement...", product: 'Lavender soy candle', status: 'new', date: 'Today' },
-    { name: 'Kabir Mehta', city: 'Delhi', msg: 'Can I get rose & oud in a large size?', product: 'Rose & chamomile', status: 'new', date: 'Yesterday' },
-    { name: 'Priya Iyer', city: 'Chennai', msg: "Can you add a custom label with my friend's name?", product: 'Gift set (3 pack)', status: 'new', date: '2 days ago' },
-    { name: 'Anika Singh', city: 'Bengaluru', msg: 'Custom order for a baby shower, 10 units', product: 'Gift set (3 pack)', status: 'replied', date: '4 days ago' },
-  ]
-
   const [orders, setOrders] = useState([])
   const [ordersLoading, setOrdersLoading] = useState(true)
+  const [products, setProducts] = useState([])
+  const [rawEnquiries, setRawEnquiries] = useState([])
 
+  // Load this creator's real orders, products and enquiries.
   useEffect(() => {
     if (!creatorProfile?.id) return
+
     fetch(`/api/orders?creator_id=${creatorProfile.id}`)
       .then(res => res.json())
       .then(data => setOrders(data.orders || []))
       .catch(() => {})
       .finally(() => setOrdersLoading(false))
+
+    fetch(`/api/products?creator_id=${creatorProfile.id}`)
+      .then(res => res.json())
+      .then(data => setProducts((data.products || []).map(p => ({
+        id: p.id,
+        key: p.id,
+        icon: (p.images && p.images[0]) ? null : '🎁',
+        image: (p.images && p.images[0]) || null,
+        bg: '#FBF7F2',
+        name: p.name,
+        price: `₹${Number(p.base_price).toLocaleString('en-IN')}`,
+        sales: 0,
+        views: 0,
+        product_type: p.product_type || 'handmade',
+      }))))
+      .catch(() => {})
+
+    fetch(`/api/enquiries?creator_id=${creatorProfile.id}`)
+      .then(res => res.json())
+      .then(data => setRawEnquiries(data.enquiries || []))
+      .catch(() => {})
   }, [creatorProfile])
 
-  const [products, setProducts] = useState([
-    { icon: '🕯️', bg: '#F3E8DC', name: 'Lavender soy candle', price: '₹480', sales: 22, views: 340, key: 'candle', images: [], product_type: 'handmade' },
-    { icon: '🌸', bg: '#EAF3E1', name: 'Rose & chamomile candle', price: '₹520', sales: 18, views: 210, key: 'rose', images: [], product_type: 'handmade' },
-    { icon: '🎁', bg: '#F7EAC8', name: 'Candle gift set (3 pack)', price: '₹1,200', sales: 8, views: 180, key: 'gift', images: [], product_type: 'handmade' },
-  ])
+  // Real stats. /api/orders already returns only paid orders.
+  const earnings = orders.reduce((sum, o) => sum + (o.amount || 0), 0) / 100
+  const stats = [
+    { label: 'Total earnings', val: `₹${earnings.toLocaleString('en-IN')}`, change: orders.length ? `across ${orders.length} order${orders.length !== 1 ? 's' : ''}` : 'No sales yet', up: earnings > 0 ? true : null },
+    { label: 'Total sales', val: String(orders.length), change: orders.length ? 'paid orders' : 'No sales yet', up: orders.length > 0 ? true : null },
+    { label: 'Listings', val: String(products.length), change: products.length ? 'live products' : 'Add your first product', up: null },
+    { label: 'Avg. rating', val: '—', change: 'No reviews yet', up: null },
+  ]
+
+  // Real enquiries mapped to the display shape used below.
+  const enquiries = rawEnquiries.map(e => ({
+    name: e.buyer_name || 'Someone',
+    city: e.buyer_phone || '',
+    msg: e.message || e.personalisation_note || '',
+    product: '',
+    status: (!e.status || e.status === 'new') ? 'new' : 'replied',
+    date: e.created_at ? new Date(e.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '',
+  }))
+  const newEnquiryCount = enquiries.filter(e => e.status === 'new').length
 
   const sidebarItems = [
     { id: 'overview', label: '📊 Dashboard' },
     { id: 'orders', label: '💳 Orders', badge: orders.length || undefined },
-    { id: 'enquiries', label: '✉️ Enquiries', badge: 3 },
+    { id: 'enquiries', label: '✉️ Enquiries', badge: newEnquiryCount || undefined },
     { id: 'products', label: '🎁 My products' },
     { id: 'profile', label: '👤 Edit profile' },
   ]
@@ -211,7 +236,7 @@ export default function Dashboard() {
             <div style={{ background: '#F3E8DC', border: '1px solid #E4D3BE', borderRadius: '16px', padding: '1rem 1.2rem', display: 'flex', alignItems: 'flex-start', gap: '.8rem', marginBottom: '1.5rem' }}>
               <div style={{ width: '32px', height: '32px', background: '#B5533C', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '.75rem', color: 'white', flexShrink: 0, fontWeight: 600 }}>AI</div>
               <div style={{ fontSize: '.82rem', color: '#7C6B60', lineHeight: 1.6 }}>
-                <strong style={{ color: '#2B2019' }}>This week&apos;s insight:</strong> Your candles are being matched to &ldquo;grief &amp; comfort&rdquo; stories 34% more than last month. Add a product description that speaks to difficult moments to increase matches.
+                <strong style={{ color: '#2B2019' }}>Tip:</strong> GiftSoul&apos;s AI matches gifts to the emotion in a buyer&apos;s story — so the richer and more heartfelt your product descriptions and emotion tags, the more often your work gets recommended. Keep your listings up to date to reach more gift-seekers.
               </div>
             </div>
 
