@@ -5,8 +5,18 @@ import ImageUpload from '../components/ImageUpload'
 import { supabase } from '../lib/supabase'
 
 const STEPS = ['Identity', 'Craft', 'Story', 'Preview']
-const CRAFTS = ['Candles', 'Jewellery', 'Pottery', 'Macramé', 'Greeting cards', 'Gift hampers', 'Paintings', 'Crochet & knit', 'Resin art', 'Skincare', 'Stationery', 'Personalised gifts']
-const EMOTIONS = ['Love & romance', 'Grief & comfort', 'Celebration', 'Gratitude', 'New beginnings', 'Friendship', 'Nostalgia', 'Self-care', 'Achievement', 'Apology', 'Family bonding']
+const CRAFTS = [
+  'Candles', 'Jewellery', 'Pottery', 'Macramé', 'Greeting cards', 'Gift hampers',
+  'Paintings', 'Crochet & knit', 'Resin art', 'Skincare', 'Stationery', 'Personalised gifts',
+  'Corporate hampers', 'Desk accessories', 'Engraving & customisation', 'Leather goods',
+  'Drinkware & mugs', 'Tech accessories', 'Office decor', 'Plants & terrariums',
+  'Chocolates & sweets', 'Home decor', 'Textiles & apparel'
+]
+const EMOTIONS = [
+  'Love & romance', 'Grief & comfort', 'Celebration', 'Gratitude', 'New beginnings',
+  'Friendship', 'Nostalgia', 'Self-care', 'Achievement', 'Apology', 'Family bonding',
+  'Appreciation & respect', 'Congratulations', 'Work milestones', 'Thank you', 'Corporate & professional'
+]
 
 export default function CreatorRegister() {
   const [step, setStep] = useState(0)

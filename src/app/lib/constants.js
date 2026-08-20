@@ -12,13 +12,15 @@ export const CATEGORIES = [
   { value: 'home-decor', label: 'Home Decor', icon: '🏺' },
   { value: 'art-craft', label: 'Art & Craft', icon: '🎨' },
   { value: 'keepsakes', label: 'Personalised Keepsakes', icon: '💝' },
+  { value: 'corporate-gifts', label: 'Corporate & Professional Gifts', icon: '💼' },
+  { value: 'desk-accessories', label: 'Desk & Office Accessories', icon: '🖊️' },
   { value: 'general', label: 'Something Else', icon: '🎁' },
 ]
 
 export const EMOTIONS = [
   'love', 'grief', 'celebration', 'gratitude', 'nostalgia',
   'friendship', 'apology', 'new beginnings', 'self-care',
-  'pride', 'comfort', 'achievement',
+  'pride', 'comfort', 'achievement', 'appreciation', 'congratulations', 'respect',
 ]
 
 export const OCCASIONS = [
@@ -34,6 +36,13 @@ export const OCCASIONS = [
   { value: 'eid', label: 'Eid' },
   { value: 'christmas', label: 'Christmas' },
   { value: 'new-year', label: 'New Year' },
+  { value: 'promotion', label: 'Promotion' },
+  { value: 'work-anniversary', label: 'Work Anniversary' },
+  { value: 'farewell', label: 'Farewell / Goodbye' },
+  { value: 'retirement', label: 'Retirement' },
+  { value: 'onboarding', label: 'Welcome / Onboarding' },
+  { value: 'appreciation', label: 'Employee Appreciation' },
+  { value: 'client-gifting', label: 'Client Gifting' },
 ]
 
 export const RECIPIENTS = [
@@ -44,6 +53,9 @@ export const RECIPIENTS = [
   { value: 'partner', label: 'Partner', icon: '💑' },
   { value: 'best friend', label: 'Best Friend', icon: '🤝' },
   { value: 'colleague', label: 'Colleague', icon: '💼' },
+  { value: 'boss', label: 'Boss / Manager', icon: '🧑‍💼' },
+  { value: 'team', label: 'Team / Staff', icon: '👔' },
+  { value: 'client', label: 'Client', icon: '🤵' },
   { value: 'grandparent', label: 'Grandparent', icon: '👵' },
   { value: 'myself', label: 'Myself', icon: '🪞' },
 ]
