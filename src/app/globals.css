@@ -474,6 +474,14 @@ html, body { max-width: 100vw; overflow-x: hidden; }
   }
 }
 
+/* Secondary pages have light navs (1–3 links). Shrink the uppercase links so
+   they fit on phones — the [style*="letter-spacing"] selector targets only the
+   nav links, never the logo (which has no letter-spacing). */
+@media (max-width: 600px) {
+  nav a[style*="letter-spacing"] { font-size: .64rem !important; letter-spacing: .04em !important; }
+  nav > div[style*="gap"] { gap: .85rem !important; }
+}
+
 /* Tablets and below — trim the big desktop side paddings */
 @media (max-width: 1024px) {
   nav     { padding-left: 1.75rem !important; padding-right: 1.75rem !important; }
