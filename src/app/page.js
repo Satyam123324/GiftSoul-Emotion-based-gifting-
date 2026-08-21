@@ -125,7 +125,21 @@ export default function Home() {
     fetch('/api/products')
       .then(r => r.json())
       .then(d => {
-        const list = (d.products || []).slice(0, 6)
+        const all = d.products || []
+        // Pick a MIX of categories for Featured — one per category first, then
+        // fill up to 6 — so the homepage isn't six of the same kind of gift.
+        const seen = new Set()
+        const picked = []
+        for (const p of all) {
+          const c = (p.category || 'other').toLowerCase()
+          if (!seen.has(c)) { seen.add(c); picked.push(p) }
+          if (picked.length >= 6) break
+        }
+        for (const p of all) {
+          if (picked.length >= 6) break
+          if (!picked.includes(p)) picked.push(p)
+        }
+        const list = picked.slice(0, 6)
         if (!list.length) return
         setFeatured(list.map((p, i) => ({
           id: p.id,
