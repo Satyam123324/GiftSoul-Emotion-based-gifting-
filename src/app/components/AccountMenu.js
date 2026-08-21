@@ -8,14 +8,15 @@ export default function AccountMenu() {
   const { user, loading } = useAuth()
   const [open, setOpen] = useState(false)
   const [isCreator, setIsCreator] = useState(false)
+  const [photo, setPhoto] = useState(null)
   const merged = useRef(false)
 
   useEffect(() => {
-    if (!user) { setIsCreator(false); merged.current = false; return }
+    if (!user) { setIsCreator(false); setPhoto(null); merged.current = false; return }
 
     fetch(`/api/creators?user_id=${user.id}`)
       .then(res => res.json())
-      .then(data => setIsCreator(!!data.creator))
+      .then(data => { setIsCreator(!!data.creator); setPhoto(data.creator?.photo_url || null) })
       .catch(() => {})
 
     // Fold any guest-mode wishlist saves into the real account, once per login.
@@ -36,14 +37,18 @@ export default function AccountMenu() {
   }
 
   const initial = (user.user_metadata?.full_name || user.email || '?')[0].toUpperCase()
+  const avatar = photo || user.user_metadata?.avatar_url || user.user_metadata?.picture || null
 
   return (
     <div style={{ position: 'relative' }}>
       <button
         onClick={() => setOpen(!open)}
-        style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#B5533C', color: 'white', border: 'none', cursor: 'pointer', fontSize: '.85rem', fontFamily: 'Cormorant Garamond, serif' }}
+        style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#B5533C', color: 'white', border: 'none', cursor: 'pointer', fontSize: '.85rem', fontFamily: 'Cormorant Garamond, serif', padding: 0, overflow: 'hidden' }}
       >
-        {initial}
+        {avatar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={avatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        ) : initial}
       </button>
       {open && (
         <>

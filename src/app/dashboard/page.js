@@ -290,10 +290,13 @@ export default function Dashboard() {
                 <div style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.3rem', color: '#2B2019' }}>Recent enquiries</div>
                 <button onClick={() => setActiveTab('enquiries')} style={{ fontSize: '.78rem', color: '#B5533C', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>View all →</button>
               </div>
+              {enquiries.length === 0 && (
+                <p style={{ fontSize: '.85rem', color: '#7C6B60', padding: '.5rem 0' }}>No enquiries yet. When a buyer asks about one of your gifts, it&apos;ll show up here.</p>
+              )}
               {enquiries.slice(0, 3).map((e, i) => (
                 <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: '1rem', alignItems: 'center', padding: '.9rem 0', borderBottom: i < 2 ? '1px solid #E4D3BE' : 'none' }}>
                   <div>
-                    <div style={{ fontSize: '.88rem', fontWeight: 500, color: '#2B2019' }}>{e.name} · {e.city}</div>
+                    <div style={{ fontSize: '.88rem', fontWeight: 500, color: '#2B2019' }}>{e.name}{e.city ? ` · ${e.city}` : ''}</div>
                     <div style={{ fontSize: '.78rem', color: '#7C6B60', fontStyle: 'italic', marginTop: '.1rem' }}>&quot;{e.msg}&quot;</div>
                   </div>
                   <span style={{ fontSize: '.68rem', padding: '.22rem .8rem', borderRadius: '2rem', background: e.status === 'new' ? 'rgba(181,83,60,.1)' : 'rgba(74,107,60,.1)', border: `1px solid ${e.status === 'new' ? 'rgba(181,83,60,.25)' : 'rgba(74,107,60,.25)'}`, color: e.status === 'new' ? '#B5533C' : '#4A6B3C', whiteSpace: 'nowrap' }}>{e.status === 'new' ? 'New' : 'Replied'}</span>
@@ -353,10 +356,17 @@ export default function Dashboard() {
             <p style={{ fontSize: '.72rem', letterSpacing: '.18em', textTransform: 'uppercase', color: '#B5533C', marginBottom: '.5rem' }}>Inbox</p>
             <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.5rem', fontWeight: 400, color: '#2B2019', marginBottom: '2rem' }}>Your <em style={{ color: '#B5533C' }}>enquiries</em></h1>
             <div style={{ background: 'white', border: '1px solid #E4D3BE', borderRadius: '20px', padding: '1.5rem' }}>
+              {enquiries.length === 0 && (
+                <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
+                  <div style={{ fontSize: '1.8rem', marginBottom: '.5rem' }}>✉️</div>
+                  <p style={{ fontSize: '.9rem', color: '#2B2019' }}>No enquiries yet.</p>
+                  <p style={{ fontSize: '.8rem', color: '#7C6B60', marginTop: '.3rem' }}>When a buyer asks about one of your gifts, their message lands here.</p>
+                </div>
+              )}
               {enquiries.map((e, i) => (
                 <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr auto auto auto', gap: '1rem', alignItems: 'center', padding: '.9rem 0', borderBottom: i < enquiries.length - 1 ? '1px solid #E4D3BE' : 'none' }}>
                   <div>
-                    <div style={{ fontSize: '.88rem', fontWeight: 500, color: '#2B2019' }}>{e.name} · {e.city}</div>
+                    <div style={{ fontSize: '.88rem', fontWeight: 500, color: '#2B2019' }}>{e.name}{e.city ? ` · ${e.city}` : ''}</div>
                     <div style={{ fontSize: '.78rem', color: '#7C6B60', fontStyle: 'italic', marginTop: '.1rem' }}>&quot;{e.msg}&quot;</div>
                     <div style={{ fontSize: '.72rem', color: '#C99A54', marginTop: '.2rem' }}>{e.product}</div>
                   </div>

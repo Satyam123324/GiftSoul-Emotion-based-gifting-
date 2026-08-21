@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { useAuth } from '../lib/useAuth'
-import { getFollowedCreatorIds } from '../lib/follows'
+import { getFollowedCreatorIds, toggleFollow } from '../lib/follows'
 import { giftImageForCategory } from '../lib/giftImages'
 
 export default function Following() {
@@ -39,6 +39,13 @@ export default function Following() {
     } finally {
       setLoading(false)
     }
+  }
+
+  async function handleUnfollow(creatorId) {
+    if (!user) return
+    await toggleFollow(user.id, creatorId)
+    setCreators(cs => cs.filter(c => c.id !== creatorId))
+    setProducts(ps => ps.filter(p => p.creator_id !== creatorId))
   }
 
   return (
@@ -86,15 +93,21 @@ export default function Following() {
           <>
             <div style={{ display: 'flex', gap: '1rem', overflowX: 'auto', paddingBottom: '1rem', marginBottom: '2rem' }}>
               {creators.map(c => (
-                <Link key={c.id} href={`/creator/${c.id}`} style={{ flex: '0 0 auto', textAlign: 'center', textDecoration: 'none' }}>
-                  <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#F3E8DC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cormorant Garamond, serif', fontSize: '1.5rem', color: '#2B2019', margin: '0 auto .5rem', overflow: 'hidden' }}>
-                    {c.photo_url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={c.photo_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    ) : (c.name || '?')[0].toUpperCase()}
-                  </div>
-                  <div style={{ fontSize: '.75rem', color: '#2B2019', maxWidth: '70px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.name}</div>
-                </Link>
+                <div key={c.id} style={{ flex: '0 0 auto', textAlign: 'center' }}>
+                  <Link href={`/creator/${c.id}`} style={{ textDecoration: 'none', display: 'block' }}>
+                    <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#F3E8DC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cormorant Garamond, serif', fontSize: '1.5rem', color: '#2B2019', margin: '0 auto .5rem', overflow: 'hidden' }}>
+                      {c.photo_url ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={c.photo_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      ) : (c.name || '?')[0].toUpperCase()}
+                    </div>
+                    <div style={{ fontSize: '.75rem', color: '#2B2019', maxWidth: '80px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.name}</div>
+                  </Link>
+                  <button onClick={() => handleUnfollow(c.id)}
+                    style={{ marginTop: '.35rem', fontSize: '.66rem', color: '#B5533C', background: 'none', border: '1px solid #E4D3BE', borderRadius: '2rem', padding: '.15rem .65rem', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>
+                    Unfollow
+                  </button>
+                </div>
               ))}
             </div>
 
