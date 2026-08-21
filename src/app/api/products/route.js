@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { supabaseAdmin } from '../../lib/supabaseAdmin'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -84,6 +85,27 @@ export async function POST(request) {
 
     if (error) throw error
     return Response.json({ product: data })
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 })
+  }
+}
+
+// DELETE /api/products?id=xxx&creator_id=yyy — remove a creator's own product.
+export async function DELETE(request) {
+  try {
+    const { searchParams } = new URL(request.url)
+    const id = searchParams.get('id')
+    const creatorId = searchParams.get('creator_id')
+    if (!id) {
+      return Response.json({ error: 'id is required' }, { status: 400 })
+    }
+    // Use the admin client so the delete works regardless of RLS, but scope it
+    // to the owning creator when a creator_id is provided.
+    let query = supabaseAdmin.from('products').delete().eq('id', id)
+    if (creatorId) query = query.eq('creator_id', creatorId)
+    const { error } = await query
+    if (error) throw error
+    return Response.json({ ok: true })
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 })
   }

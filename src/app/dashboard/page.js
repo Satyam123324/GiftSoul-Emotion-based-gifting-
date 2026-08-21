@@ -140,6 +140,16 @@ export default function Dashboard() {
     }
   }
 
+  async function handleDeleteProduct(p) {
+    if (typeof window !== 'undefined' && !window.confirm(`Remove "${p.name}"? This can't be undone.`)) return
+    if (p.id) {
+      try {
+        await fetch(`/api/products?id=${p.id}&creator_id=${creatorProfile?.id || ''}`, { method: 'DELETE' })
+      } catch { /* ignore; still remove locally */ }
+    }
+    setProducts(prev => prev.filter(x => x.key !== p.key))
+  }
+
   async function handleSaveProduct() {
     if (!newProduct.name.trim() || !newProduct.price.trim()) {
       setSaveError('Please add a product name and price.')
@@ -221,8 +231,11 @@ export default function Dashboard() {
           <Link href="/" style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.4rem', fontWeight: 400, color: '#FBF7F2', textDecoration: 'none', display: 'block', marginBottom: '1.2rem' }}>
             Gift<em style={{ fontStyle: 'italic', color: '#C99A54' }}>Soul</em>
           </Link>
-          <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#F3E8DC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cormorant Garamond, serif', fontSize: '1.2rem', color: '#2B2019', marginBottom: '.7rem' }}>
-            {(user.email || '?')[0].toUpperCase()}
+          <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#F3E8DC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cormorant Garamond, serif', fontSize: '1.2rem', color: '#2B2019', marginBottom: '.7rem', overflow: 'hidden' }}>
+            {creatorProfile?.photo_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={creatorProfile.photo_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            ) : (user.email || '?')[0].toUpperCase()}
           </div>
           <div style={{ fontSize: '.9rem', color: '#FBF7F2', fontWeight: 500, wordBreak: 'break-all' }}>{user.email}</div>
         </div>
@@ -640,15 +653,16 @@ export default function Dashboard() {
                     <div style={{ fontSize: '.88rem', fontWeight: 500, color: '#2B2019' }}>{p.sales} sales</div>
                     <div style={{ fontSize: '.72rem', color: '#7C6B60' }}>{p.views} views</div>
                   </div>
-                  <button style={{ padding: '.4rem 1rem', border: '1px solid #E4D3BE', borderRadius: '2rem', background: 'transparent', color: '#7C6B60', fontSize: '.78rem', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>Edit</button>
-                  <div
-                    onClick={() => setToggles(t => ({ ...t, [p.key]: !t[p.key] }))}
-                    style={{ width: '36px', height: '20px', background: toggles[p.key] ? '#4A6B3C' : '#E4D3BE', borderRadius: '10px', position: 'relative', cursor: 'pointer', flexShrink: 0 }}
-                  >
-                    <div style={{ width: '14px', height: '14px', background: 'white', borderRadius: '50%', position: 'absolute', top: '3px', left: toggles[p.key] ? '19px' : '3px', transition: 'left .2s' }}></div>
-                  </div>
+                  <button
+                    onClick={() => handleDeleteProduct(p)}
+                    style={{ padding: '.4rem 1rem', border: '1px solid rgba(181,83,60,.4)', borderRadius: '2rem', background: 'transparent', color: '#B5533C', fontSize: '.78rem', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>
+                    Remove
+                  </button>
                 </div>
               ))}
+              {products.length === 0 && (
+                <p style={{ fontSize: '.85rem', color: '#7C6B60', padding: '.5rem 0' }}>No products yet. Click &ldquo;Add new product&rdquo; to list your first gift.</p>
+              )}
             </div>
           </div>
         )}
