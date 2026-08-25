@@ -1,0 +1,583 @@
+<title>GiftSoul Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --ink:#1c0f24;
+    --ink-2:#2a1533;
+    --ink-3:#3a1d42;
+    --plum:#4a2350;
+    --coral:#ff7a6b;
+    --coral-soft:#ff9a8c;
+    --rose:#f4a6bb;
+    --gold:#f4c15d;
+    --gold-soft:#ffd98a;
+    --cream:#f8ede6;
+    --cream-dim:#d7c3ce;
+    --muted:#a98ca0;
+    --line:rgba(248,237,230,.14);
+    --line-strong:rgba(248,237,230,.28);
+    --card:rgba(255,255,255,.045);
+    --card-hi:rgba(255,255,255,.07);
+    --shadow:0 24px 60px -20px rgba(0,0,0,.6);
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font-d:"Fraunces",Georgia,serif;
+    --font-b:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --font-m:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--font-b);
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+
+  .deck{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 8% -10%, rgba(255,122,107,.16), transparent 55%),
+      radial-gradient(120% 100% at 100% 110%, rgba(244,193,93,.14), transparent 50%),
+      radial-gradient(90% 90% at 100% 0%, rgba(244,166,187,.10), transparent 55%),
+      linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 60%, var(--plum) 130%);
+  }
+
+  /* ambient grain */
+  .deck::after{
+    content:"";
+    position:absolute;inset:0;
+    pointer-events:none;
+    opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .slide{
+    position:absolute;
+    inset:0;
+    display:none;
+    padding:clamp(28px,5.2vw,88px);
+    padding-bottom:clamp(64px,8vw,110px);
+    flex-direction:column;
+    justify-content:center;
+    max-width:1180px;
+    margin:0 auto;
+    z-index:1;
+  }
+  .slide.active{display:flex}
+
+  /* entrance builds */
+  .slide.active [data-b]{
+    opacity:0;
+    transform:translateY(22px);
+    animation:rise .7s var(--ease) forwards;
+  }
+  .slide.active [data-b="1"]{animation-delay:.05s}
+  .slide.active [data-b="2"]{animation-delay:.16s}
+  .slide.active [data-b="3"]{animation-delay:.27s}
+  .slide.active [data-b="4"]{animation-delay:.38s}
+  .slide.active [data-b="5"]{animation-delay:.49s}
+  .slide.active [data-b="6"]{animation-delay:.60s}
+  .slide.active [data-b="7"]{animation-delay:.71s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .eyebrow{
+    font-family:var(--font-m);
+    font-size:clamp(11px,1.05vw,13.5px);
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--coral-soft);
+    display:flex;align-items:center;gap:14px;
+    margin:0 0 22px;
+  }
+  .eyebrow::before{
+    content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--coral),transparent);
+  }
+
+  h1,h2{font-family:var(--font-d);font-weight:600;margin:0;text-wrap:balance;line-height:1.02}
+  .slide h2{
+    font-size:clamp(30px,5.2vw,62px);
+    letter-spacing:-.015em;
+    margin-bottom:20px;
+  }
+  .lede{
+    font-size:clamp(16px,1.65vw,21px);
+    line-height:1.55;
+    color:var(--cream-dim);
+    max-width:60ch;
+    margin:0;
+    font-weight:400;
+  }
+  .accent{color:var(--gold)}
+  .accent-c{color:var(--coral-soft)}
+  em{font-style:italic;color:var(--rose)}
+
+  /* ---------- Title slide ---------- */
+  .title-wrap{max-width:900px}
+  .brand{
+    font-family:var(--font-d);
+    font-weight:600;
+    font-size:clamp(52px,10vw,124px);
+    line-height:.94;
+    letter-spacing:-.03em;
+    margin:0 0 8px;
+  }
+  .brand .g{
+    background:linear-gradient(120deg,var(--coral) 0%,var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .tagline{
+    font-size:clamp(18px,2.3vw,30px);
+    font-family:var(--font-d);
+    font-style:italic;
+    font-weight:400;
+    color:var(--cream);
+    margin:0 0 30px;
+  }
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:12px 26px;
+    font-family:var(--font-m);font-size:13px;letter-spacing:.06em;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    padding-top:22px;max-width:760px;
+  }
+  .meta-row b{color:var(--cream);font-weight:500}
+
+  /* ---------- generic cards grid ---------- */
+  .grid{display:grid;gap:16px;margin-top:34px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px 22px 24px;
+    transition:transform .35s var(--ease),border-color .35s,background .35s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--card-hi)}
+  .card .ico{font-family:var(--font-m);font-size:12px;color:var(--gold);letter-spacing:.14em}
+  .card h3{
+    font-family:var(--font-d);font-weight:600;
+    font-size:clamp(18px,1.9vw,23px);margin:12px 0 8px;color:var(--cream);
+  }
+  .card p{margin:0;font-size:14.5px;line-height:1.5;color:var(--cream-dim)}
+
+  /* ---------- two-column ---------- */
+  .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:center;margin-top:8px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr;gap:26px}}
+
+  /* ---------- problem / stat list ---------- */
+  .stack{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+  .row{
+    display:flex;gap:18px;align-items:flex-start;
+    padding:18px 20px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line);
+  }
+  .row .n{font-family:var(--font-d);font-size:26px;color:var(--coral);line-height:1;min-width:34px}
+  .row h4{margin:0 0 4px;font-size:16.5px;font-weight:600;color:var(--cream)}
+  .row p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+
+  /* ---------- flow (how it works) ---------- */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+  @media(max-width:820px){.flow{grid-template-columns:repeat(2,1fr)}}
+  .step{position:relative;padding:22px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+  .step .s-n{
+    font-family:var(--font-m);font-size:12px;color:var(--ink);
+    background:linear-gradient(120deg,var(--coral),var(--gold));
+    width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-weight:500;margin-bottom:14px;
+  }
+  .step h4{margin:0 0 6px;font-family:var(--font-d);font-size:19px;font-weight:600;color:var(--cream)}
+  .step p{margin:0;font-size:13.5px;line-height:1.5;color:var(--cream-dim)}
+  .step:not(:last-child)::after{
+    content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);
+    color:var(--coral);font-size:18px;z-index:2;
+  }
+  @media(max-width:820px){.step::after{display:none}}
+
+  /* ---------- tech stack ---------- */
+  .stackgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
+  @media(max-width:820px){.stackgrid{grid-template-columns:repeat(2,1fr)}}
+  .tech{
+    padding:20px 16px;border-radius:14px;text-align:left;
+    background:var(--card);border:1px solid var(--line);
+  }
+  .tech .t-name{font-family:var(--font-d);font-size:19px;font-weight:600;color:var(--gold);margin-bottom:5px}
+  .tech .t-role{font-size:12.5px;color:var(--muted);line-height:1.45}
+
+  /* ---------- architecture diagram ---------- */
+  .arch{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+  .arch-lane{
+    display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center;
+    padding:16px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+  }
+  @media(max-width:640px){.arch-lane{grid-template-columns:1fr;gap:8px}}
+  .arch-lane .lane-label{font-family:var(--font-m);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-family:var(--font-m);font-size:12.5px;padding:6px 12px;border-radius:999px;
+    background:rgba(255,122,107,.12);border:1px solid rgba(255,122,107,.28);color:var(--cream);
+  }
+  .chip.b{background:rgba(244,193,93,.12);border-color:rgba(244,193,93,.3)}
+  .chip.c{background:rgba(244,166,187,.12);border-color:rgba(244,166,187,.3)}
+
+  /* ---------- status slide ---------- */
+  .status-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  @media(max-width:820px){.status-grid{grid-template-columns:1fr}}
+  .st-col h4{font-family:var(--font-m);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px;color:var(--muted)}
+  .st-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .st-col li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--cream-dim);line-height:1.45}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+  .dot.ok{background:var(--gold)}
+  .dot.next{background:var(--coral)}
+
+  /* ---------- thank you ---------- */
+  .thanks{align-items:center;text-align:center}
+  .thanks .brand{font-size:clamp(46px,9vw,110px)}
+  .thanks .lede{margin:0 auto 30px;text-align:center}
+  .thanks .meta-row{justify-content:center;border-top:none;padding-top:0}
+
+  /* ---------- chrome: nav, progress, counter ---------- */
+  .rail{position:fixed;top:0;left:0;height:3px;width:100%;background:rgba(255,255,255,.06);z-index:20}
+  .rail .fill{height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .5s var(--ease)}
+
+  .counter{
+    position:fixed;left:clamp(20px,4vw,54px);bottom:clamp(18px,3vw,34px);
+    font-family:var(--font-m);font-size:13px;letter-spacing:.1em;color:var(--muted);z-index:20;
+  }
+  .counter b{color:var(--cream);font-weight:500}
+
+  .nav{
+    position:fixed;right:clamp(20px,4vw,54px);bottom:clamp(16px,3vw,30px);
+    display:flex;align-items:center;gap:10px;z-index:20;
+  }
+  .nav button{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--card-hi);border:1px solid var(--line-strong);color:var(--cream);
+    font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:background .25s,transform .25s,border-color .25s;font-family:var(--font-b);
+  }
+  .nav button:hover{background:rgba(255,122,107,.22);border-color:var(--coral);transform:translateY(-2px)}
+  .nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .nav button:disabled{opacity:.35;cursor:default;transform:none}
+
+  .dots{position:fixed;left:50%;bottom:clamp(18px,3vw,32px);transform:translateX(-50%);display:flex;gap:9px;z-index:20}
+  .dots button{
+    width:8px;height:8px;padding:0;border-radius:50%;border:none;cursor:pointer;
+    background:rgba(255,255,255,.22);transition:all .3s var(--ease);
+  }
+  .dots button:hover{background:var(--cream-dim)}
+  .dots button.on{background:linear-gradient(120deg,var(--coral),var(--gold));width:24px;border-radius:6px}
+  .dots button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  .hint{
+    position:fixed;right:clamp(20px,4vw,54px);top:clamp(16px,3vw,26px);
+    font-family:var(--font-m);font-size:11.5px;letter-spacing:.08em;color:var(--muted);z-index:20;
+    display:flex;align-items:center;gap:8px;opacity:.85;
+  }
+  .hint kbd{
+    font-family:var(--font-m);background:var(--card-hi);border:1px solid var(--line);
+    border-radius:5px;padding:2px 7px;color:var(--cream-dim);font-size:11px;
+  }
+  @media(max-width:640px){.hint{display:none}}
+
+  @media (prefers-reduced-motion: reduce){
+    .slide.active [data-b]{animation:none;opacity:1;transform:none}
+    .card,.nav button,.rail .fill,.dots button{transition:none}
+  }
+</style>
+
+<div class="deck" id="deck">
+
+  <!-- 1 · TITLE -->
+  <section class="slide active" data-slide>
+    <div class="title-wrap">
+      <p class="eyebrow" data-b="1">Emotion-based gifting · Product presentation</p>
+      <h1 class="brand" data-b="2">Gift<span class="g">Soul</span></h1>
+      <p class="tagline" data-b="3">Tell a story. We'll find the gift that means it.</p>
+      <p class="lede" data-b="4">An AI-powered marketplace that matches heartfelt gifts to the emotion, occasion, and person behind them — connecting buyers with handmade creators across India.</p>
+      <div class="meta-row" data-b="5">
+        <span><b>Type</b> &nbsp;Full-stack web app</span>
+        <span><b>Stack</b> &nbsp;Next.js · Supabase · Groq AI · Razorpay</span>
+        <span><b>Scope</b> &nbsp;23 pages · 14 API routes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · PROBLEM -->
+  <section class="slide" data-slide>
+    <p class="eyebrow" data-b="1">01 — The problem</p>
+    <h2 data-b="2">Gifting is emotional. <em>Shopping for it isn't.</em></h2>
+    <p class="lede" data-b="3">People don't want a product — they want to make someone feel something. But every store asks them to search by category, price, and filters, never by feeling.</p>
+    <div class="stack">
+      <div class="row" data-b="4">
+        <span class="n">01</span>
+        <div><h4>Search by keyword, not by heart</h4><p>Marketplaces make you translate "my sister just moved cities and feels alone" into "home decor under ₹2000."</p></div>
+      </div>
+      <div class="row" data-b="5">
+        <span class="n">02</span>
+        <div><h4>Generic gifts, generic feelings</h4><p>The easy option is the same mug or gift card everyone else sends — thoughtful intent, forgettable result.</p></div>
+      </div>
+      <div class="row" data-b="6">
+        <span class="n">03</span>
+        <div><h4>Small creators stay invisible</h4><p>India's handmade makers craft deeply personal work but get buried under mass-produced listings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · SOLUTION -->
+  <section class="slide" data-slide>
+    <div class="cols">
+      <div>
+        <p class="eyebrow" data-b="1">02 — The solution</p>
+        <h2 data-b="2">A gift finder that listens.</h2>
+        <p class="lede" data-b="3">With GiftSoul, you write what you feel — the relationship, the moment, the mood — and an AI reads the emotion behind it to recommend gifts that actually fit, sourced from real handmade creators.</p>
+      </div>
+      <div class="grid" data-b="4" style="margin-top:0">
+        <div class="card">
+          <span class="ico">STORY IN</span>
+          <h3>You share a moment</h3>
+          <p>"My best friend is graduating and moving abroad." Plain words, no filters.</p>
+        </div>
+        <div class="card">
+          <span class="ico">GIFT OUT</span>
+          <h3>We match the emotion</h3>
+          <p>The AI maps feeling → occasion → recipient and surfaces meaningful, handmade matches.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · HOW IT WORKS -->
+  <section class="slide" data-slide>
+    <p class="eyebrow" data-b="1">03 — How it works</p>
+    <h2 data-b="2">From feeling to doorstep, in four steps.</h2>
+    <p class="lede" data-b="3">A single guided flow turns an emotional prompt into a real gift a creator ships.</p>
+    <div class="flow">
+      <div class="step" data-b="4"><div class="s-n">1</div><h4>Tell the story</h4><p>Describe the person, occasion, and the feeling you want to give.</p></div>
+      <div class="step" data-b="5"><div class="s-n">2</div><h4>AI matches</h4><p>Groq's LLaMA model reads emotion + context and ranks fitting gifts.</p></div>
+      <div class="step" data-b="6"><div class="s-n">3</div><h4>Browse & personalize</h4><p>Explore matches, creator stories, reviews — add to a wishlist or a group pool.</p></div>
+      <div class="step" data-b="7"><div class="s-n">4</div><h4>Checkout & gift</h4><p>Pay securely via Razorpay; the creator fulfills and the moment lands.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 · FEATURES -->
+  <section class="slide" data-slide>
+    <p class="eyebrow" data-b="1">04 — What's inside</p>
+    <h2 data-b="2">More than a store — a gifting companion.</h2>
+    <div class="grid g3">
+      <div class="card" data-b="2"><span class="ico">AI</span><h3>Emotion gift finder</h3><p>The heart of the app: write a story, get gifts matched to feeling and occasion.</p></div>
+      <div class="card" data-b="3"><span class="ico">SHOP</span><h3>Creator marketplace</h3><p>Browse handmade products and the makers behind them, with reviews and stories.</p></div>
+      <div class="card" data-b="3"><span class="ico">TOGETHER</span><h3>Group gifting pools</h3><p>Rally friends to chip in on one meaningful gift and split the cost.</p></div>
+      <div class="card" data-b="4"><span class="ico">SAVE</span><h3>Wishlists & following</h3><p>Save ideas and follow favorite creators — kept instantly on-device.</p></div>
+      <div class="card" data-b="4"><span class="ico">REMEMBER</span><h3>Reminders & timeline</h3><p>Never miss a birthday; log the gifts you've given over time.</p></div>
+      <div class="card" data-b="5"><span class="ico">GIFT-DNA</span><h3>Surprise & Gift-DNA</h3><p>Playful discovery modes for when you don't know where to start.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 · AI CORE -->
+  <section class="slide" data-slide>
+    <div class="cols">
+      <div>
+        <p class="eyebrow" data-b="1">05 — The engine</p>
+        <h2 data-b="2">Reading the emotion, not the keywords.</h2>
+        <p class="lede" data-b="3">The gift finder sends the user's story to a Groq-hosted LLaMA model that infers three signals — the <span class="accent-c">emotion</span>, the <span class="accent-c">occasion</span>, and the <span class="accent-c">recipient</span> — then ranks catalog products against them.</p>
+        <p class="lede" data-b="4" style="margin-top:16px">Anonymized stories are logged to improve matching, and the flow degrades gracefully: if analytics saving fails, suggestions still return.</p>
+      </div>
+      <div class="stack" data-b="5" style="margin-top:0">
+        <div class="row"><span class="n">♡</span><div><h4>Emotion</h4><p>Loneliness, pride, gratitude, love — the feeling to convey.</p></div></div>
+        <div class="row"><span class="n">✦</span><div><h4>Occasion</h4><p>Graduation, moving, anniversary, apology, "just because."</p></div></div>
+        <div class="row"><span class="n">◎</span><div><h4>Recipient</h4><p>Who they are and what the relationship carries.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · TECH STACK -->
+  <section class="slide" data-slide>
+    <p class="eyebrow" data-b="1">06 — Technology</p>
+    <h2 data-b="2">A modern, serverless stack.</h2>
+    <p class="lede" data-b="3">Built entirely on the Next.js App Router — pages and API routes in one codebase — with managed services for data, AI, and payments.</p>
+    <div class="stackgrid">
+      <div class="tech" data-b="4"><div class="t-name">Next.js 16</div><div class="t-role">App Router — pages + server API routes</div></div>
+      <div class="tech" data-b="4"><div class="t-name">React 19</div><div class="t-role">Interactive UI components</div></div>
+      <div class="tech" data-b="5"><div class="t-name">Supabase</div><div class="t-role">Auth, Postgres DB, storage & row-level security</div></div>
+      <div class="tech" data-b="5"><div class="t-name">Groq · LLaMA</div><div class="t-role">AI emotion → gift matching</div></div>
+      <div class="tech" data-b="6"><div class="t-name">Razorpay</div><div class="t-role">Checkout & group-pool payments</div></div>
+    </div>
+  </section>
+
+  <!-- 8 · ARCHITECTURE -->
+  <section class="slide" data-slide>
+    <p class="eyebrow" data-b="1">07 — Architecture</p>
+    <h2 data-b="2">How the pieces talk.</h2>
+    <p class="lede" data-b="3">A clean three-layer flow: the browser renders pages, server API routes hold the logic and keys, and managed services do the heavy lifting.</p>
+    <div class="arch">
+      <div class="arch-lane" data-b="4">
+        <span class="lane-label">Client</span>
+        <div class="chips"><span class="chip">23 App-Router pages</span><span class="chip">Wishlist / follows / timeline · localStorage</span><span class="chip">Auth session</span></div>
+      </div>
+      <div class="arch-lane" data-b="5">
+        <span class="lane-label">Server API</span>
+        <div class="chips"><span class="chip b">/api/suggest-gifts</span><span class="chip b">/api/products · creators</span><span class="chip b">/api/orders · pools</span><span class="chip b">/api/checkout</span></div>
+      </div>
+      <div class="arch-lane" data-b="6">
+        <span class="lane-label">Services</span>
+        <div class="chips"><span class="chip c">Supabase — DB · Auth · Storage</span><span class="chip c">Groq — AI model</span><span class="chip c">Razorpay — Payments</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · CREATOR ECONOMY -->
+  <section class="slide" data-slide>
+    <div class="cols">
+      <div>
+        <p class="eyebrow" data-b="1">08 — Impact</p>
+        <h2 data-b="2">Built for the makers, too.</h2>
+        <p class="lede" data-b="3">GiftSoul isn't only a buyer tool — it's a storefront for India's handmade creators, with an onboarding and approval flow that keeps quality high and profiles genuine.</p>
+      </div>
+      <div class="flow" data-b="4" style="grid-template-columns:1fr 1fr;margin-top:0">
+        <div class="step"><div class="s-n">1</div><h4>Sign up</h4><p>Creator account + a linked profile row.</p></div>
+        <div class="step"><div class="s-n">2</div><h4>Register</h4><p>Add bio, photo, and craft details.</p></div>
+        <div class="step"><div class="s-n">3</div><h4>Approved</h4><p>Reviewed and set active to go public.</p></div>
+        <div class="step"><div class="s-n">4</div><h4>Sell</h4><p>List products from a dashboard.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · STATUS / ROADMAP -->
+  <section class="slide" data-slide>
+    <p class="eyebrow" data-b="1">09 — Where it stands</p>
+    <h2 data-b="2">Working today, and what's next.</h2>
+    <p class="lede" data-b="3">The full experience is built end to end; the remaining work is configuration and a few finishing touches — mapped in a whole-project health check.</p>
+    <div class="status-grid">
+      <div class="st-col" data-b="4">
+        <h4>Live &amp; working</h4>
+        <ul>
+          <li><span class="dot ok"></span>AI gift finder — story in, matches out</li>
+          <li><span class="dot ok"></span>Marketplace, product & creator browsing</li>
+          <li><span class="dot ok"></span>Auth: login, signup, Google, password reset</li>
+          <li><span class="dot ok"></span>Wishlist, following, reminders, timeline</li>
+          <li><span class="dot ok"></span>Reviews on products</li>
+        </ul>
+      </div>
+      <div class="st-col" data-b="5">
+        <h4>Next up</h4>
+        <ul>
+          <li><span class="dot next"></span>Enable payments (checkout & group pools)</li>
+          <li><span class="dot next"></span>Finish DB tables: enquiries, gift-requests</li>
+          <li><span class="dot next"></span>Fix creator-register profile linking</li>
+          <li><span class="dot next"></span>Wire the orders dashboard</li>
+          <li><span class="dot next"></span>Seed the catalog & launch</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · THANK YOU -->
+  <section class="slide thanks" data-slide>
+    <p class="eyebrow" data-b="1" style="justify-content:center">Thank you</p>
+    <h1 class="brand" data-b="2">Gift<span class="g">Soul</span></h1>
+    <p class="lede" data-b="3">Because the best gifts aren't found by filtering — they're found by feeling.</p>
+    <div class="meta-row" data-b="4">
+      <span><b>Thank you for watching</b></span>
+      <span>Questions welcome</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="rail"><div class="fill" id="fill"></div></div>
+<div class="hint"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>F</kbd> fullscreen</div>
+<div class="counter"><b id="cur">01</b> / <span id="total">11</span></div>
+<div class="dots" id="dots"></div>
+<nav class="nav">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <button id="next" aria-label="Next slide">›</button>
+  <button id="fs" aria-label="Toggle fullscreen">⤢</button>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('[data-slide]'));
+  const total = slides.length;
+  let i = 0;
+  const fill = document.getElementById('fill');
+  const cur = document.getElementById('cur');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const dotsWrap = document.getElementById('dots');
+  document.getElementById('total').textContent = String(total).padStart(2,'0');
+
+  slides.forEach((_, n) => {
+    const d = document.createElement('button');
+    d.setAttribute('aria-label', 'Go to slide ' + (n+1));
+    d.addEventListener('click', () => go(n));
+    dotsWrap.appendChild(d);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function go(n){
+    n = Math.max(0, Math.min(total-1, n));
+    if(n === i) return;
+    slides[i].classList.remove('active');
+    i = n;
+    render();
+  }
+  function render(){
+    slides[i].classList.add('active');
+    // retrigger entrance animation
+    void slides[i].offsetWidth;
+    cur.textContent = String(i+1).padStart(2,'0');
+    fill.style.width = ((i)/(total-1))*100 + '%';
+    dots.forEach((d,n)=>d.classList.toggle('on', n===i));
+    prevBtn.disabled = i===0;
+    nextBtn.disabled = i===total-1;
+  }
+  function nextS(){ go(i+1); }
+  function prevS(){ go(i-1); }
+
+  prevBtn.addEventListener('click', prevS);
+  nextBtn.addEventListener('click', nextS);
+
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextS();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevS();}
+    else if(e.key==='Home'){go(0);}
+    else if(e.key==='End'){go(total-1);}
+    else if(e.key==='f'||e.key==='F'){toggleFs();}
+    else if(/^[1-9]$/.test(e.key)){go(parseInt(e.key,10)-1);}
+  });
+
+  // click zones (ignore clicks on interactive chrome)
+  document.getElementById('deck').addEventListener('click', e => {
+    if(e.target.closest('button, a, .nav, .dots')) return;
+    const x = e.clientX / window.innerWidth;
+    if(x > 0.62) nextS(); else if(x < 0.38) prevS();
+  });
+
+  // swipe
+  let sx=null;
+  addEventListener('touchstart', e=>{sx=e.touches[0].clientX;}, {passive:true});
+  addEventListener('touchend', e=>{
+    if(sx===null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if(Math.abs(dx)>50){ dx<0 ? nextS() : prevS(); }
+    sx=null;
+  }, {passive:true});
+
+  function toggleFs(){
+    const el = document.documentElement;
+    if(!document.fullscreenElement){ (el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el); }
+    else{ (document.exitFullscreen||document.webkitExitFullscreen||(()=>{})).call(document); }
+  }
+  document.getElementById('fs').addEventListener('click', toggleFs);
+
+  render();
+</script>
