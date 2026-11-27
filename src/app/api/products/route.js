@@ -99,13 +99,27 @@ export async function DELETE(request) {
     if (!id) {
       return Response.json({ error: 'id is required' }, { status: 400 })
     }
-    // Use the admin client so the delete works regardless of RLS, but scope it
-    // to the owning creator when a creator_id is provided.
-    let query = supabaseAdmin.from('products').delete().eq('id', id)
-    if (creatorId) query = query.eq('creator_id', creatorId)
-    const { error } = await query
-    if (error) throw error
-    return Response.json({ ok: true })
+
+    // Try a hard delete first (works when the product has no orders)
+    let del = supabaseAdmin.from('products').delete().eq('id', id)
+    if (creatorId) del = del.eq('creator_id', creatorId)
+    const { error } = await del
+
+    if (!error) return Response.json({ ok: true })
+
+    // 23503 = foreign key violation: product has orders, so hide it instead
+    if (error.code === '23503') {
+      let upd = supabaseAdmin
+        .from('products')
+        .update({ is_deleted: true, is_published: false })
+        .eq('id', id)
+      if (creatorId) upd = upd.eq('creator_id', creatorId)
+      const { error: updError } = await upd
+      if (updError) throw updError
+      return Response.json({ ok: true, softDeleted: true })
+    }
+
+    throw error
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 })
   }
